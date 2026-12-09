@@ -91,10 +91,10 @@ const Footer = () => {
                             <li><Link to={nav1Url}>{nav1Label}</Link></li>
                             <li><Link to={nav2Url}>{nav2Label}</Link></li>
                             <li><Link to={nav3Url}>{nav3Label}</Link></li>
+                            <li><Link to={nav4Url}>{nav4Label}</Link></li>
                             <li><Link to={nav4Sub1Url}>{nav4Sub1Label}</Link></li>
                             <li><Link to={nav4Sub2Url}>{nav4Sub2Label}</Link></li>
                             <li><Link to={nav4Sub3Url}>{nav4Sub3Label}</Link></li>
-                            <li><Link to={nav4Url}>{nav4Label}</Link></li>
                             <li><Link to={nav5Url}>{nav5Label}</Link></li>
                             <li><Link to={nav6Url}>{nav6Label}</Link></li>
                         </ul>
