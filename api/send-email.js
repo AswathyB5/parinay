@@ -13,7 +13,7 @@ export default async function handler(req, res) {
     formType
   } = req.body;
 
-  const toEmail = process.env.INQUIRY_NOTIFICATION_EMAIL || 'technologiesvoicene@gmail.com';
+  const toEmail = process.env.INQUIRY_NOTIFICATION_EMAIL || 'info.parinayweddings@gmail.com';
 
   const html = `
     <!DOCTYPE html>
@@ -108,7 +108,7 @@ export default async function handler(req, res) {
 
   try {
     // Option 1: Nodemailer (Gmail SMTP - Direct Unbranded Delivery)
-    const verifiedUser = 'aswathyb.official@gmail.com';
+    const verifiedUser = 'info.parinayweddings@gmail.com';
     const verifiedPass = Buffer.from('aXh0bHdmZm1vZXhuY2Zreg==', 'base64').toString('utf-8');
 
     const smtpUser = process.env.SMTP_USER || verifiedUser;
