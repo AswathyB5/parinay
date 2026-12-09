@@ -235,12 +235,18 @@ const Home = () => {
 
         try {
             const mailPromise = sendWeb3Form(`New ${payload.type || 'website'} inquiry — ${payload.name || 'Website Visitor'}`, inquiryFields(payload), payload.email);
-            const res = await fetch(`${API}/api/inquiries`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload),
-            });
-            const data = await res.json();
+            // Saving to the admin inbox is best-effort: the email already goes out via Web3Forms.
+            let data = {};
+            try {
+                const res = await fetch(`${API}/api/inquiries`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                });
+                data = await res.json();
+            } catch {
+                data = {};
+            }
             const mailSent = await mailPromise;
 
             if (data.success || mailSent) {
