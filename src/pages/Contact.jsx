@@ -304,7 +304,9 @@ const Contact = () => {
                                 <div className="pw-contact__block">
                                     <span className="pw-label">{renderText(contact.phoneLabel)}</span>
                                     <h3>{renderText(contact.phoneHeading)}</h3>
-                                    <p><a href={`tel:+${contact.phone?.replace(/\D/g, '')}`}>{renderText(contact.phone)}</a></p>
+                                    {(contact.phone || '').split(/\r?\n|\\n/).map((n) => n.trim()).filter(Boolean).map((n) => (
+                                        <p key={n}><a href={`tel:+${n.replace(/\D/g, '')}`}>{n}</a></p>
+                                    ))}
                                 </div>
                                 <div className="pw-contact__block">
                                     <span className="pw-label">{contact.whatsappLabel || "WhatsApp"}</span>

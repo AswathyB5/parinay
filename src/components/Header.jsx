@@ -21,7 +21,7 @@ const Header = () => {
     const nav3Label     = h.nav3Label     || 'Services';
     const nav3Url       = h.nav3Url       || '/services';
     const nav4Label     = h.nav4Label     || 'Our Portfolio';
-    const nav4Url       = h.nav4Url       || '/stories';
+    const nav4Url       = h.nav4Url       || '/gallery';
     const nav4Sub1Label = h.nav4Sub1Label || 'Destination Weddings';
     const nav4Sub1Url   = h.nav4Sub1Url   || '/destination-weddings';
     const nav4Sub2Label = h.nav4Sub2Label || 'Themed Weddings';
@@ -54,7 +54,7 @@ const Header = () => {
                     <li><Link to={nav1Url} className={location.pathname === nav1Url ? 'active' : ''}>{nav1Label}</Link></li>
                     <li><Link to={nav2Url} className={location.pathname === nav2Url ? 'active' : ''}>{nav2Label}</Link></li>
                     <li><Link to={nav3Url} className={location.pathname === nav3Url ? 'active' : ''}>{nav3Label}</Link></li>
-                    <li><Link to={nav4Url} className={location.pathname.startsWith('/stories') ? 'active' : ''}>{nav4Label}</Link></li>
+                    <li><Link to={nav4Url} className={(location.pathname.startsWith('/gallery') || location.pathname.startsWith('/projects')) ? 'active' : ''}>{nav4Label}</Link></li>
                 </ul>
 
                 <div className="logo">

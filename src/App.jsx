@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
@@ -31,7 +31,8 @@ function App() {
           <Route path="/services" element={<Services />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/contact-form" element={<ContactForm />} />
-          <Route path="/stories" element={<Weddingstories />} />
+          <Route path="/gallery" element={<Weddingstories />} />
+          <Route path="/stories" element={<Navigate to="/gallery" replace />} />
           <Route path="/destination-weddings" element={<Stories sectionKey="storiesDestination" />} />
           <Route path="/themed-weddings" element={<Stories sectionKey="storiesThemed" />} />
           <Route path="/traditional-weddings" element={<Stories sectionKey="storiesTraditional" />} />

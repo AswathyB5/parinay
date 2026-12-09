@@ -18,7 +18,9 @@ const Footer = () => {
     const pinterestUrl = f.pinterestUrl || 'https://pin.it/7xoYEM4jY';
     const youtubeUrl = f.youtubeUrl || 'https://youtube.com/@parinayweddingseventsiq5626?si=EsQeDR9NDMoSQKqD';
     const email = f.email || 'info.parinayweddings@gmail.com';
-    const phone = f.phone ? (f.phone.startsWith('+') ? f.phone : `+91 ${f.phone}`) : '+91 9447708597';
+    const phones = String(f.phone || '+91 9447708597')
+        .split(/\r?\n|\\n/).map((n) => n.trim()).filter(Boolean)
+        .map((n) => (n.startsWith('+') ? n : `+91 ${n}`));
     const address = 'Kerala, India';
     const whatsappNumber = f.whatsappNumber ? (String(f.whatsappNumber).startsWith('+') ? f.whatsappNumber : `+91 ${f.whatsappNumber}`) : '+91 9645745111';
     const whatsappNumberDigits = String(whatsappNumber).replace(/\D/g, '');
@@ -41,8 +43,12 @@ const Footer = () => {
     const nav3Url = h.nav3Url || '/services';
     const nav4Sub1Label = h.nav4Sub1Label || 'Destination Weddings';
     const nav4Sub1Url = h.nav4Sub1Url || '/destination-weddings';
+    const nav4Sub2Label = h.nav4Sub2Label || 'Themed Weddings';
+    const nav4Sub2Url = h.nav4Sub2Url || '/themed-weddings';
+    const nav4Sub3Label = h.nav4Sub3Label || 'Traditional Weddings';
+    const nav4Sub3Url = h.nav4Sub3Url || '/traditional-weddings';
     const nav4Label = h.nav4Label || 'Our Portfolio';
-    const nav4Url = h.nav4Url || '/stories';
+    const nav4Url = h.nav4Url || '/gallery';
     const nav6Label = h.nav6Label || 'Contact Us';
     const nav6Url = h.nav6Url || '/contact';
     const nav5Label = h.nav5Label || 'Journals';
@@ -86,6 +92,8 @@ const Footer = () => {
                             <li><Link to={nav2Url}>{nav2Label}</Link></li>
                             <li><Link to={nav3Url}>{nav3Label}</Link></li>
                             <li><Link to={nav4Sub1Url}>{nav4Sub1Label}</Link></li>
+                            <li><Link to={nav4Sub2Url}>{nav4Sub2Label}</Link></li>
+                            <li><Link to={nav4Sub3Url}>{nav4Sub3Label}</Link></li>
                             <li><Link to={nav4Url}>{nav4Label}</Link></li>
                             <li><Link to={nav5Url}>{nav5Label}</Link></li>
                             <li><Link to={nav6Url}>{nav6Label}</Link></li>
@@ -94,8 +102,12 @@ const Footer = () => {
                     <div className="footer-contact">
                         <h4>{f.connectTitle || 'Connect With Us'}</h4>
                         <p><i className="fas fa-envelope"></i> {email}</p>
-                        <p><i className="fas fa-phone-alt"></i> {phone}</p>
-                        <p><i className="fab fa-whatsapp"></i> {whatsappNumber} (WhatsApp)</p>
+                        {phones.map((n) => (
+                            <p key={n}><i className="fas fa-phone-alt"></i> <a href={`tel:${n.replace(/[^+\d]/g, '')}`} style={{ color: 'inherit' }}>{n}</a></p>
+                        ))}
+                        {!phones.some((n) => n.replace(/\D/g, '').endsWith(whatsappNumberClean.slice(-10))) && (
+                            <p><i className="fab fa-whatsapp"></i> {whatsappNumber} (WhatsApp)</p>
+                        )}
                         <p><i className="fas fa-map-marker-alt"></i> {renderText(address)}</p>
 
                         <div className="footer-cta" style={{ marginTop: '20px', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '15px' }}>

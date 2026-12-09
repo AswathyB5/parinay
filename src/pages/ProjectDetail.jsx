@@ -52,7 +52,7 @@ const ProjectDetail = () => {
             <div className="pd-loading">
                 <div className="container">
                     <h2>Project not found</h2>
-                    <Link to="/stories" className="pw-btn pw-btn--gold">Back to Gallery</Link>
+                    <Link to="/gallery" className="pw-btn pw-btn--gold">Back to Gallery</Link>
                 </div>
             </div>
         );

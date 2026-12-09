@@ -561,7 +561,7 @@ const FIELD_HINTS = {
     email: 'Email address shown on the contact page.',
     phoneLabel: 'Small label above "Call Us".',
     phoneHeading: 'Heading for the phone block.',
-    phone: 'Phone number displayed on the contact page.',
+    phone: 'Phone number(s) shown on the site. Put each number on its own line.',
     addressLabel: 'Small label above "Office Address".',
     addressHeading: 'Heading for the address block.',
     address: 'Use \\n for line breaks (e.g. "Kerala, India").',
@@ -1343,7 +1343,7 @@ const AdminDashboard = () => {
                         <option value="/">Home</option>
                         <option value="/about">About Us</option>
                         <option value="/services">Services</option>
-                        <option value="/stories">Wedding Stories</option>
+                        <option value="/gallery">Gallery</option>
                         <option value="/destination-weddings">Destination Weddings</option>
                         <option value="/themed-weddings">Themed Weddings</option>
                         <option value="/traditional-weddings">Traditional Weddings</option>

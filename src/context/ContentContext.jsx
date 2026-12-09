@@ -239,11 +239,11 @@ const initialContent = {
             { id: 6, title: "Floral Elegance", date: "February 2024", location: "Jaipur", overview: "Floral elegance in the Pink City. A whimsical garden oasis transformed into a royal celebration.", video: "", galleryImages: "", result: "The final outcome was a stunningly beautiful celebration of love and culture.", image: "/uploads/couple/J_J00333 copy.jpg" }
         ],
         portfolioViewAllText: "View All Wedding Stories →",
-        portfolioViewAllUrl: "/stories",
+        portfolioViewAllUrl: "/gallery",
         testimonialLabel: "Testimonials",
         testimonials: [
             { id: 1, text: "To make this unique vision a reality, we did extensive online research before meeting Ambadi from Parinay Weddings. From our very first interaction, we felt a deep sense of confidence and reassurance that we were in the right hands. Every detail was thoughtfully planned, keeping in mind the sentiments, traditions, and expectations of two new families coming together.", author: "Priya Anil", location: "Kerala", image: "/uploads/couple/DSC02859.jpg" },
-            { id: 2, text: "A big thanks to Parinay Weddings & Events for their outstanding efforts in managing our son's wedding reception, held at Trivandrum. The planning, execution, and attention to detail were exceptional. Truly professional and dependable_ highly recommended", author: "Nila & Nikhil", location: "Trivandrum", image: "/uploads/couple/DSC04034.jpg" },
+            { id: 2, text: "A big thanks to Parinay Weddings & Events for their outstanding efforts in managing our son's wedding reception, held at Trivandrum. The planning, execution, and attention to detail were exceptional. Truly professional and dependable, highly recommended", author: "Nila & Nikhil", location: "Trivandrum", image: "/uploads/couple/DSC04034.jpg" },
             { id: 3, text: "Madona and her team made our wedding magical at The Leela Ashtamudi. Everything was well organised and perfectly executed. The decoration team grasped my expectation and customised the designs.", author: "Shivananthitha & Sorna", location: "Kollam", image: "/uploads/couple/0208.jpg" },
             { id: 4, text: "We recently worked with Parinay and team to style our wedding. Right from the start Parinay and team was friendly,approachable and understood the concept we wanted to achieve. To be honest they helped us create our dream wedding. ", author: "Ruchitha & Anand", location: "Kerala", image: "/uploads/couple/AMU09869.jpg" },
             { id: 5, text: "The moment I walked in, I knew I had to go find the Parinay Weddings team and theank them right away. It was THAT beautiful! I know I was a pain sometimes, but you handled everything so professionally and delivered every little thing I asked for.", author: "Krishna & Krishna", location: "Kerala", image: "/uploads/couple/AMU09994.jpg" }
@@ -472,7 +472,7 @@ const initialContent = {
         email: "info.parinayweddings@gmail.com",
         phoneLabel: "Direct Line",
         phoneHeading: "Call Us",
-        phone: "+91 9447708597",
+        phone: "+91 9447708597\n+91 9645745111",
         addressLabel: "Visit Us",
         addressHeading: "Office Address",
         address: "Kerala, India",
@@ -571,7 +571,7 @@ const initialContent = {
         ctaBtn1Text: "Schedule a Free Consultation →",
         ctaBtn1Url: "/contact",
         ctaBtn2Text: "Browse Our Wedding Portfolio →",
-        ctaBtn2Url: "/stories",
+        ctaBtn2Url: "/gallery",
         faqsList: [
             {
                 id: "faq1",
@@ -752,7 +752,7 @@ const initialContent = {
         nav3Label: "Services",
         nav3Url: "/services",
         nav4Label: "Our Portfolio",
-        nav4Url: "/stories",
+        nav4Url: "/gallery",
         nav4Sub1Label: "Destination Weddings",
         nav4Sub1Url: "/destination-weddings",
         nav5Label: "Journals",
@@ -772,7 +772,7 @@ const initialContent = {
         pinterestUrl: "https://pinterest.com/parinayweddings",
         youtubeUrl: "https://youtube.com/@parinayweddingseventsiq5626?si=EsQeDR9NDMoSQKqD",
         email: "info.parinayweddings@gmail.com",
-        phone: "+91 9447708597",
+        phone: "+91 9447708597\n+91 9645745111",
         address: "Cochin, Kerala, India",
         whatsappNumber: "9645745111",
         ctaTagline: "Let's Start Your Journey",

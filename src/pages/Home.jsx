@@ -673,7 +673,7 @@ const Home = () => {
 
                 <div className="pw-container">
                     <div className="pw-portfolio__footer reveal" style={{ marginTop: '60px', textAlign: 'center' }}>
-                        <Link to={home.portfolioViewAllUrl || "/stories"} className="pw-btn pw-btn--outline">{home.portfolioViewAllText || "Explore Our Wedding Portfolio →"}</Link>
+                        <Link to={home.portfolioViewAllUrl || "/gallery"} className="pw-btn pw-btn--outline">{home.portfolioViewAllText || "Explore Our Wedding Portfolio →"}</Link>
                     </div>
                 </div>
             </section><br />
