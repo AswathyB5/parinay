@@ -256,6 +256,14 @@ const FIELD_GROUPS = {
         projectCtaHeadingAccent: 'Project Detail Page',
         projectCtaText: 'Project Detail Page',
         projectCtaBtnText: 'Project Detail Page',
+        projectClientLabel: 'Project Detail Page',
+        projectDateLabel: 'Project Detail Page',
+        projectLocationLabel: 'Project Detail Page',
+        projectCategorySuffix: 'Project Detail Page',
+        projectMomentTitle: 'Project Detail Page',
+        projectMomentAccent: 'Project Detail Page',
+        projectBackBtnText: 'Project Detail Page',
+        projectNotFoundText: 'Project Detail Page',
     },
     /* ── DESTINATION WEDDINGS ──────────────────────── */
     storiesDestination: {
@@ -590,6 +598,14 @@ const FIELD_HINTS = {
     date: 'Date of the wedding (e.g. "February 2025").',
     desc: 'Short one-line description shown on the story listing card.',
     result: 'Project result text — shown on individual project page under "PROJECT RESULT". Supports ###text### for bold and _text_ for italics.',
+    projectClientLabel: 'Project page: label above the client name (default "Client").',
+    projectDateLabel: 'Project page: label above the wedding date (default "Date").',
+    projectLocationLabel: 'Project page: label above the location (default "Location").',
+    projectCategorySuffix: 'Project page: word shown after the category above the title, e.g. "Destination Wedding" (default "Wedding").',
+    projectMomentTitle: 'Project page: first part of the heading over the featured image (default "Feel The").',
+    projectMomentAccent: 'Project page: gold italic part of that heading (default "Magic").',
+    projectBackBtnText: 'Project page: button text shown when a project is not found (default "Back to Gallery").',
+    projectNotFoundText: 'Project page: heading shown when a project is not found (default "Project not found").',
     category: 'Short category label (Featured / Destination / Themed / Traditional).',
     heroImage: 'Full-screen decorative banner image for the cinematic CTA band at the bottom of the page.',
     introH2: 'Large H2 heading for the introduction section.',
@@ -1925,7 +1941,7 @@ const AdminDashboard = () => {
                                                                 return ['title', 'location', 'image'].includes(k);
                                                             }
                                                             if (link.arrayKey === 'storiesList') {
-                                                                const excluded = (activeTab === 'storiesTraditional' || activeTab === 'storiesThemed' || activeTab === 'storiesDestination') ? ['image', 'desc'] : [];
+                                                                const excluded = [];
                                                                 return ['badge', 'title', 'date', 'location', 'desc', 'overview', 'image', 'video', 'galleryImages', 'result']
                                                                     .filter(f => !excluded.includes(f))
                                                                     .includes(k);

@@ -51,8 +51,8 @@ const ProjectDetail = () => {
         return (
             <div className="pd-loading">
                 <div className="container">
-                    <h2>Project not found</h2>
-                    <Link to="/our-portfolio" className="pw-btn pw-btn--gold">Back to Gallery</Link>
+                    <h2>{ws.projectNotFoundText || "Project not found"}</h2>
+                    <Link to="/our-portfolio" className="pw-btn pw-btn--gold">{ws.projectBackBtnText || "Back to Gallery"}</Link>
                 </div>
             </div>
         );
@@ -92,22 +92,26 @@ const ProjectDetail = () => {
                     {/* PROJECT HEADER FOCUS */}
                     {/* PROJECT HEADER FOCUS */}
                     <div className="pd-header-focus reveal">
-                        <span className="pd-label pd-label--dark">{project.category} Wedding</span>
+                        <span className="pd-label pd-label--dark">{project.category} {ws.projectCategorySuffix ?? "Wedding"}</span>
                         <h2 className="pd-main-title">{renderText(project.title)}</h2>
                         
                         <div className="pd-meta-row">
                             <div className="pd-meta-row__item">
-                                <h3>Client</h3>
+                                <h3>{ws.projectClientLabel || "Client"}</h3>
                                 <p>{renderText(project.title)}</p>
                             </div>
-                            <div className="pd-meta-row__item">
-                                <h3>Date</h3>
-                                <p>{project.date || 'December 2023'}</p>
-                            </div>
-                            <div className="pd-meta-row__item">
-                                <h3>Location</h3>
-                                <p>{project.loc || project.location || 'Kerala, India'}</p>
-                            </div>
+                            {project.date && (
+                                <div className="pd-meta-row__item">
+                                    <h3>{ws.projectDateLabel || "Date"}</h3>
+                                    <p>{project.date}</p>
+                                </div>
+                            )}
+                            {(project.loc || project.location) && (
+                                <div className="pd-meta-row__item">
+                                    <h3>{ws.projectLocationLabel || "Location"}</h3>
+                                    <p>{project.loc || project.location}</p>
+                                </div>
+                            )}
                         </div>
                     </div>
 
@@ -150,7 +154,7 @@ const ProjectDetail = () => {
                                         <div className="pd-play-icon">
                                             <i className="fas fa-play"></i>
                                         </div>
-                                        <h2 className="pd-moment__inline-title">Feel The <em>Magic</em></h2>
+                                        <h2 className="pd-moment__inline-title">{ws.projectMomentTitle || "Feel The"} <em>{ws.projectMomentAccent || "Magic"}</em></h2>
                                     </div>
                                 </>
                             )}
@@ -158,27 +162,16 @@ const ProjectDetail = () => {
                     </div>
 
                     {/* PROJECT DESCRIPTION */}
-                    {/* PROJECT DESCRIPTION */}
-                    <div className="pd-description reveal">
-                        <h3 className="pd-sub-title">{ws.projectOverviewHeading || "PROJECT OVERVIEW"}</h3>
-                        <div className="pd-text-wrap">
-                            {project.overview ? (
-                                project.overview.split('\n\n').map((para, i) => (
+                    {project.overview && (
+                        <div className="pd-description reveal">
+                            <h3 className="pd-sub-title">{ws.projectOverviewHeading || "PROJECT OVERVIEW"}</h3>
+                            <div className="pd-text-wrap">
+                                {project.overview.split('\n\n').map((para, i) => (
                                     <div key={i} className="pd-body" style={{ marginBottom: '1.5em' }}>{renderText(para)}</div>
-                                ))
-                            ) : (
-                                <>
-                                    <p className="pd-body">
-                                        {project.desc || "A breathtaking celebration of love and tradition. We focused on the candid emotional exchanges that define the essence of a wedding."}
-                                        {" "}This project was a meticulous exploration of heritage and modern luxury. Every element, from the choice of floral aesthetics to the choreographed moments of the ceremony, was planned with absolute directorial clarity.
-                                    </p>
-                                    <p className="pd-body">
-                                        Beyond the mere documentation of events, we sought to capture the "soul" of the union. Our approach was editorial yet deeply cinematic, weaving together the intimate details that make your legacy unique. We prioritized the quiet, unscripted glances that often go unnoticed but define the true spirit of the day.
-                                    </p>
-                                </>
-                            )}
+                                ))}
+                            </div>
                         </div>
-                    </div>
+                    )}
                 </div>
 
                 {/* PROJECT GALLERY */}
@@ -197,17 +190,16 @@ const ProjectDetail = () => {
                 )}
 
                 {/* PROJECT RESULT */}
-                {/* PROJECT RESULT */}
-                <div className="container pd-result reveal">
-                    <div className="pd-result__inner">
-                        <h3 className="pd-sub-title">{ws.projectResultHeading || "PROJECT RESULT"}</h3>
-                        <div className="pd-text-wrap">
-                                <p className="pd-body">
-                                    {renderText(project.result || "The final outcome was a flawlessly executed celebration that perfectly captured the couple's vision. Beyond the aesthetics, we delivered a stress-free experience that allowed the family to fully immerse themselves in the joy of the union. A timeless legacy preserved in every frame and every moment of the day.")}
-                                </p>
+                {project.result && (
+                    <div className="container pd-result reveal">
+                        <div className="pd-result__inner">
+                            <h3 className="pd-sub-title">{ws.projectResultHeading || "PROJECT RESULT"}</h3>
+                            <div className="pd-text-wrap">
+                                <p className="pd-body">{renderText(project.result)}</p>
+                            </div>
                         </div>
                     </div>
-                </div>
+                )}
             </section>
 
             {/* FINAL CTA */}
