@@ -1,3 +1,4 @@
+import useSeo from '../hooks/useSeo';
 import React, { useEffect, useContext, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ContentContext, renderText, resolveMediaURL } from '../context/ContentContext';
@@ -6,13 +7,10 @@ const About = () => {
     const { content } = useContext(ContentContext);
     const about = content.about;
     const home = content.home;
+    useSeo(about.seoTitle, about.metaDescription);
 
     // --- Scroll Reveal Logic ---
     useEffect(() => {
-        if (about.seoTitle) {
-            document.title = about.seoTitle;
-        }
-
         const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -59,7 +57,7 @@ const About = () => {
                             )}
                         </div>
                         <div className="about-intro-img reveal">
-                            <img src={resolveMediaURL('/uploads/couple/ATHU8942 copy.jpg')} alt="Who we are" loading="lazy" decoding="async" />
+                            <img src={resolveMediaURL(about.introImage || '/uploads/couple/ATHU8942 copy.jpg')} alt="Who we are" loading="lazy" decoding="async" />
                         </div>
                     </div>
                 </div>
@@ -171,7 +169,7 @@ const About = () => {
                     <video
                         autoPlay loop muted playsInline
                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                        src={resolveMediaURL('/uploads/weddings-videos/destination.mp4')}
+                        src={resolveMediaURL(about.ctaVideoUrl || '/uploads/weddings-videos/destination.mp4')}
                     />
                     <div className="cta-video-overlay" style={{
                         position: 'absolute',

@@ -2,6 +2,7 @@ import React, { useContext, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ContentContext, renderText } from '../context/ContentContext';
 import { Calendar, User } from 'lucide-react';
+import { isHtmlContent, sanitizeHtml } from '../utils/richText';
 import OptimizedImage, { ProgressiveGallery } from '../components/OptimizedImage';
 
 const JournalDetail = () => {
@@ -44,7 +45,11 @@ const JournalDetail = () => {
         );
     }
 
-    const paragraphs = post.content ? post.content.split('\n\n') : [];
+    // One content box: a blank line (or just a new line) starts a new paragraph.
+    const rawContent = (post.content || '').replace(/\r\n?/g, '\n').trim();
+    const paragraphs = (/\n\s*\n/.test(rawContent) ? rawContent.split(/\n\s*\n/) : rawContent.split('\n'))
+        .map((t) => t.trim())
+        .filter(Boolean);
     const introPara = paragraphs[0];
     const restOfContent = paragraphs.slice(1);
     const galleryImages = (post.galleryImages || '')
@@ -91,6 +96,9 @@ const JournalDetail = () => {
                             />
                         </div>
 
+                        {isHtmlContent(post.content) ? (
+                            <div className="pw-richtext" dangerouslySetInnerHTML={{ __html: sanitizeHtml(post.content) }} />
+                        ) : (<>
                         {/* Intro Paragraph First */}
                         <div style={{ marginBottom: '40px' }}>
                             {renderText(introPara)}
@@ -98,7 +106,7 @@ const JournalDetail = () => {
 
 
                         {restOfContent.map((para, idx) => {
-                            if (para.startsWith('###')) {
+                            if (para.startsWith('###') && !/^###[^#\n]+###$/.test(para)) {
                                 return (
                                     <h3 key={idx} className="pw-article-h3">
                                         {para.replace('###', '').trim()}
@@ -107,6 +115,7 @@ const JournalDetail = () => {
                             }
                             return <p key={idx} style={{ marginBottom: '30px' }}>{renderText(para)}</p>
                         })}
+                        </>)}
 
                         {galleryImages.length > 0 && (
                             <ProgressiveGallery

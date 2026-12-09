@@ -7,6 +7,7 @@ import './ProjectDetail.css';
 const ProjectDetail = () => {
     const { id } = useParams();
     const { content } = useContext(ContentContext);
+    const ws = content?.weddingStories || {};
 
     // --- Data Aggregation (Same logic as in Weddingstories/Stories) ---
     const project = useMemo(() => {
@@ -80,8 +81,8 @@ const ProjectDetail = () => {
             {/* HERO SECTION */}
             <section className="pd-hero">
                 <div className="container pd-hero__content reveal">
-                    <span className="pd-label">Collection Showcase</span>
-                    <h1 className="pd-title">OUR PROJECTS</h1>
+                    <span className="pd-label">{ws.projectLabel || "Collection Showcase"}</span>
+                    <h1 className="pd-title">{ws.projectTitle || "OUR PROJECTS"}</h1>
                 </div>
             </section>
 
@@ -159,7 +160,7 @@ const ProjectDetail = () => {
                     {/* PROJECT DESCRIPTION */}
                     {/* PROJECT DESCRIPTION */}
                     <div className="pd-description reveal">
-                        <h3 className="pd-sub-title">PROJECT OVERVIEW</h3>
+                        <h3 className="pd-sub-title">{ws.projectOverviewHeading || "PROJECT OVERVIEW"}</h3>
                         <div className="pd-text-wrap">
                             {project.overview ? (
                                 project.overview.split('\n\n').map((para, i) => (
@@ -199,7 +200,7 @@ const ProjectDetail = () => {
                 {/* PROJECT RESULT */}
                 <div className="container pd-result reveal">
                     <div className="pd-result__inner">
-                        <h3 className="pd-sub-title">PROJECT RESULT</h3>
+                        <h3 className="pd-sub-title">{ws.projectResultHeading || "PROJECT RESULT"}</h3>
                         <div className="pd-text-wrap">
                                 <p className="pd-body">
                                     {renderText(project.result || "The final outcome was a flawlessly executed celebration that perfectly captured the couple's vision. Beyond the aesthetics, we delivered a stress-free experience that allowed the family to fully immerse themselves in the joy of the union. A timeless legacy preserved in every frame and every moment of the day.")}
@@ -213,7 +214,7 @@ const ProjectDetail = () => {
             <section className="pd-final-cta section-padding reveal">
                 {/* Fixed Background Layer */}
                 <div className="pd-final-cta__bg" style={{
-                    backgroundImage: `url(${resolveMediaURL('/uploads/couple/ANS07477.jpg')})`
+                    backgroundImage: `url(${resolveMediaURL(content?.weddingStories?.ctaImage || '/uploads/couple/ANS07477.jpg')})`
                 }}></div>
 
                 {/* Dark Overlay Layer */}
@@ -221,10 +222,10 @@ const ProjectDetail = () => {
 
                 <div className="container pd-final-cta__container">
                     <div className="pd-final-cta__content">
-                        <span className="pd-label">Let's Work Together</span>
-                        <h2>READY TO START <em>YOUR JOURNEY?</em></h2>
-                        <p>Every extraordinary wedding begins with a single, thoughtful conversation. Let's start yours today.</p>
-                        <Link to="/contact" className="pw-btn pw-btn--gold">PLAN OUR WEDDING</Link>
+                        <span className="pd-label">{ws.projectCtaLabel || "Let's Work Together"}</span>
+                        <h2>{ws.projectCtaHeading || "READY TO START"} <em>{ws.projectCtaHeadingAccent || "YOUR JOURNEY?"}</em></h2>
+                        <p>{ws.projectCtaText || "Every extraordinary wedding begins with a single, thoughtful conversation. Let's start yours today."}</p>
+                        <Link to="/contact" className="pw-btn pw-btn--gold">{ws.projectCtaBtnText || "PLAN OUR WEDDING"}</Link>
                     </div>
                 </div>
             </section>

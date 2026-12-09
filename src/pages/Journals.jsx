@@ -1,3 +1,4 @@
+import useSeo from '../hooks/useSeo';
 import React, { useEffect, useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { ContentContext, renderText, resolveMediaURL } from '../context/ContentContext';
@@ -6,6 +7,7 @@ import OptimizedImage from '../components/OptimizedImage';
 const Journals = () => {
     const { content } = useContext(ContentContext);
     const { journals } = content;
+    useSeo(journals.seoTitle, journals.metaDescription);
 
     // --- Scroll Reveal Logic ---
     useEffect(() => {

@@ -8,7 +8,7 @@
     "heroVideos": [
       {
         "id": 1,
-        "video": "uploads/Untitled design.mp4"
+        "video": "/uploads/hero-t4.mp4"
       }
     ],
     "heroImages": [
@@ -21,11 +21,6 @@
         "id": 102,
         "image": "/uploads/couple/DSC00266.jpg",
         "alt": "Wedding Celebration 2"
-      },
-      {
-        "id": 103,
-        "image": "/uploads/couple/DSC05970.jpg",
-        "alt": "Wedding Celebration 3"
       },
       {
         "id": 104,
@@ -217,7 +212,7 @@
         "loc": "Kerala"
       }
     ],
-    "portfolioViewAllText": "View All Wedding Stories →",
+    "portfolioViewAllText": "Explore Our Wedding Portfolio →",
     "portfolioViewAllUrl": "/stories",
     "testimonialLabel": "Testimonials",
     "testimonials": [
@@ -259,14 +254,14 @@
     ],
     "transitionHeading": "Planning a Destination Wedding,[[ in Kerala or South India?]]",
     "transitionSubtext": "We manage the complexity. You experience the celebration.",
-    "transitionVideoUrl": "/1330-147084829_medium.mp4",
+    "transitionVideoUrl": "/uploads/weddings-videos/destination (2).mp4",
     "transitionBtnText": "Work With Us →",
     "transitionBtnUrl": "/contact",
     "youtubeLabel": "Videos Section",
     "youtubeHeading": "Wedding Films That Capture, [[What Words Cannot]]",
     "youtubeText1": "Your wedding is more than an event - it is a collection of fleeting, irreplaceable moments. Our cinematic wedding films are crafted to preserve not just what happened, but how it felt.",
     "youtubeText2": "From the quiet rituals of a traditional Kerala wedding to the grand arrival at a destination celebration, we document your story with the care it deserves.",
-    "youtubeBtnText": "Watch Our Wedding Films →",
+    "youtubeBtnText": "Visit Our YouTube Channel",
     "youtubeBtnUrl": "https://youtube.com/@parinayweddingseventsiq5626?si=EsQeDR9NDMoSQKqD",
     "youtubeVideos": [
       {
@@ -326,7 +321,8 @@
     ],
     "_hiddenSections": [],
     "heroVideo1": "uploads/Untitled design.mp4",
-    "heroVideo2": "uploads/12874721_1920_1080_30fps.mp4"
+    "heroVideo2": "uploads/12874721_1920_1080_30fps.mp4",
+    "journalViewAllText": "View All Guides →"
   },
   "about": {
     "seoTitle": "About Us | Parinay Weddings, Destination Wedding Planners, Trivandrum",
@@ -412,7 +408,7 @@
     "ctaHeading": "Ready to Begin Your Wedding Conversation?",
     "ctaBtnText": "Begin Your Wedding Conversation →",
     "ctaBtnUrl": "/contact",
-    "ctaVideoUrl": "/about-video.mp4",
+    "ctaVideoUrl": "/uploads/weddings-videos/destination.mp4",
     "_hiddenSections": []
   },
   "services": {
@@ -564,7 +560,12 @@
     "pinterestUrl": "https://pin.it/7xoYEM4jY",
     "youtubeUrl": "https://youtube.com/@parinayweddingseventsiq5626?si=EsQeDR9NDMoSQKqD",
     "formBtnText": "Send Inquiry",
-    "footerImage": "/uploads/couple/2.jpg"
+    "footerImage": "/uploads/couple/2.jpg",
+    "whatsappLabel": "WhatsApp",
+    "messageUsHeading": "Message Us",
+    "socialLabel": "Stay Connected",
+    "socialHeading": "Follow Us",
+    "popupSignature": "— The Parinay Weddings Team"
   },
   "storiesDestination": {
     "pageBannerTitle": "Destination Wedding Planner in Kerala & South India",
@@ -702,7 +703,8 @@
     "testimonialQuote": "Parinay Weddings didn't just plan our event; they orchestrated a symphony of moments that we'll cherish forever.",
     "testimonialAuthor": "Priya & Rohan",
     "testimonialLocation": "Destination Wedding, Kumarakom",
-    "testimonialImage": "/uploads/couple/4.jpg"
+    "testimonialImage": "/uploads/couple/4.jpg",
+    "ctaBgImage": "/uploads/couple/AMU02538.jpg"
   },
   "storiesThemed": {
     "pageBannerTitle": "Themed Weddings",
@@ -740,7 +742,17 @@
     "testimonialQuote": "The attention to detail in our themed decor was absolutely breathtaking. It was like stepping into a dream.",
     "testimonialAuthor": "Anjali & Vikram",
     "testimonialLocation": "Themed Wedding, Kochi",
-    "testimonialImage": "/uploads/couple/DSC00266.jpg"
+    "testimonialImage": "/uploads/couple/DSC00266.jpg",
+    "ctaBgImage": "/uploads/couple/DSC04956 copy.jpg",
+    "seoTitle": "Themed Weddings in Kerala | Parinay Weddings",
+    "metaDescription": "Themed weddings planned by Parinay Weddings across Kerala and South India.",
+    "pageBannerSubtitle": "",
+    "ctaHeading": "Ready to Plan Your Destination Wedding in Kerala?",
+    "ctaBody": "Tell us where you want to celebrate. We'll take it from there.",
+    "ctaBtn1Text": "Schedule a Free Consultation →",
+    "ctaBtn1Url": "/contact",
+    "ctaBtn2Text": "Browse Our Wedding Portfolio →",
+    "ctaBtn2Url": "/stories"
   },
   "storiesTraditional": {
     "pageBannerTitle": "Traditional Weddings",
@@ -778,7 +790,17 @@
     "testimonialQuote": "They respected our traditions perfectly while bringing a fresh, premium feel to every ritual.",
     "testimonialAuthor": "Meera & Arjun",
     "testimonialLocation": "Traditional Wedding, Madurai",
-    "testimonialImage": "/uploads/couple/0222.jpeg"
+    "testimonialImage": "/uploads/couple/0222.jpeg",
+    "ctaBgImage": "/uploads/couple/0218.jpg",
+    "seoTitle": "Traditional Weddings in Kerala | Parinay Weddings",
+    "metaDescription": "Traditional weddings planned by Parinay Weddings across Kerala and South India.",
+    "pageBannerSubtitle": "",
+    "ctaHeading": "Ready to Plan Your Destination Wedding in Kerala?",
+    "ctaBody": "Tell us where you want to celebrate. We'll take it from there.",
+    "ctaBtn1Text": "Schedule a Free Consultation →",
+    "ctaBtn1Url": "/contact",
+    "ctaBtn2Text": "Browse Our Wedding Portfolio →",
+    "ctaBtn2Url": "/stories"
   },
   "weddingStories": {
     "seoTitle": "Wedding Stories | Parinay Weddings — Destination Wedding Portfolio Kerala & South India",
@@ -903,7 +925,16 @@
         "image": "/uploads/gallery-couple/9 RAHUL & ANNA/0K6A7199 copy.jpg",
         "category": "Gallery"
       }
-    ]
+    ],
+    "projectLabel": "Collection Showcase",
+    "projectTitle": "OUR PROJECTS",
+    "projectOverviewHeading": "PROJECT OVERVIEW",
+    "projectResultHeading": "PROJECT RESULT",
+    "projectCtaLabel": "Let's Work Together",
+    "projectCtaHeading": "READY TO START",
+    "projectCtaHeadingAccent": "YOUR JOURNEY?",
+    "projectCtaText": "Every extraordinary wedding begins with a single, thoughtful conversation. Let's start yours today.",
+    "projectCtaBtnText": "PLAN OUR WEDDING"
   },
   "journals": {
     "pageBannerTitle": "Journal",
@@ -1013,6 +1044,8 @@
     "ctaTagline": "Let's Start Your Journey",
     "ctaBtnText": "Book a Consultation.",
     "ctaBtnUrl": "/contact",
-    "copyrightName": "Parinay Weddings"
+    "copyrightName": "Parinay Weddings",
+    "quickLinksTitle": "Quick Links",
+    "connectTitle": "Connect With Us"
   }
 }

@@ -112,9 +112,40 @@ export const renderText = (text) => {
         }
 
         const isQuoted = trimLine.startsWith('"') && trimLine.endsWith('"');
-        const parts = line.split(/(_[^_]+_|###[^#]+###|\[\[[^\]]+\]\])/g);
 
-        const processedLine = parts.map((part, j) => {
+        // Links ([text](url) or a pasted bare URL) and **bold** are picked out first,
+        // so underscores inside URLs are never mistaken for italics.
+        const LINK_RE = /(\[[^\]]+\]\((?:https?:\/\/|mailto:|tel:|\/)[^)\s]+\)|https?:\/\/[^\s<>)\]]+|\*\*[^*]+\*\*)/g;
+        const linkStyle = { color: '#C5A059', textDecoration: 'underline', wordBreak: 'break-word' };
+        const rich = line.split(LINK_RE).flatMap((seg, si) => {
+            if (!seg) return [];
+            const md = seg.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+            if (md) {
+                const ext = /^https?:/.test(md[2]);
+                return [<a key={`l${si}`} href={md[2]} style={linkStyle} {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{md[1]}</a>];
+            }
+            if (/^https?:\/\//.test(seg)) {
+                return [<a key={`u${si}`} href={seg} style={linkStyle} target="_blank" rel="noopener noreferrer">{seg}</a>];
+            }
+            if (/^\*\*[^*]+\*\*$/.test(seg)) {
+                return [<strong key={`b${si}`} style={{ fontWeight: '700' }}>{seg.slice(2, -2)}</strong>];
+            }
+            return seg.split(/(_[^_]+_|###[^#]+###|\[\[[^\]]+\]\])/g).map((part, j) => {
+                if (part.startsWith('_') && part.endsWith('_') && part.length > 2) {
+                    return <em key={`${si}-${j}`} style={{ fontStyle: 'italic' }}>{part.slice(1, -1)}</em>;
+                }
+                if (part.startsWith('###') && part.endsWith('###') && part.length > 6) {
+                    return <strong key={`${si}-${j}`} style={{ fontWeight: '700' }}>{part.slice(3, -3)}</strong>;
+                }
+                if (part.startsWith('[[') && part.endsWith(']]')) {
+                    return <em key={`${si}-${j}`} style={{ fontStyle: 'italic', color: '#C5A059' }}>{part.slice(2, -2)}</em>;
+                }
+                return part;
+            });
+        });
+        const parts = [];
+
+        const processedLine = rich.length ? rich : parts.map((part, j) => {
             if (part.startsWith('_') && part.endsWith('_')) {
                 return <em key={j} style={{ fontStyle: 'italic' }}>{part.slice(1, -1)}</em>;
             }
@@ -149,6 +180,8 @@ export const renderText = (text) => {
 
 const initialContent = {
     home: {
+        seoTitle: "Parinay Weddings | Destination Wedding Planners in Kerala & South India",
+        metaDescription: "Parinay Weddings is a bespoke destination wedding planning company based in Kerala. We plan fully customised luxury weddings across South India.",
         heroTagline: "Destination Wedding Planners in \nKerala & South India",
         heroSubheading: "Fully customised. Thoughtfully planned. Beautifully executed.",
         heroBody: "At Parinay, we plan destination weddings that are entirely, unmistakably yours , across Kerala's backwaters, hill stations, and beaches, and beyond into South India's most stunning locations.",
@@ -252,6 +285,7 @@ const initialContent = {
     },
     about: {
         seoTitle: "About Us | Parinay Weddings, Destination Wedding Planners, Trivandrum",
+        metaDescription: "Meet Parinay Weddings, a Trivandrum-based team planning bespoke destination weddings across Kerala and South India.",
         pageBannerTitle: "About Parinay Weddings",
         introLabel: "ABOUT US",
         introHeading: "We Plan Destination Weddings That Feel Like You",
@@ -298,6 +332,8 @@ const initialContent = {
         _hiddenSections: []
     },
     services: {
+        seoTitle: "Wedding Planning Services | Parinay Weddings, Kerala",
+        metaDescription: "End-to-end destination wedding planning, venue selection, design, décor and guest management across Kerala and South India.",
         pageBannerTitle: "Services",
         processLabel: "Our Planning Process",
         processHeading: "A Refined Journey from Vision to Celebration",
@@ -424,6 +460,8 @@ const initialContent = {
         ]
     },
     contact: {
+        seoTitle: "Contact Us | Parinay Weddings",
+        metaDescription: "Get in touch with Parinay Weddings to plan your destination wedding in Kerala or South India. Call, WhatsApp or send an enquiry.",
         pageBannerTitle: "Contact",
         heroImage: "/uploads/couple/1.jpg",
         heroTitle: "Let's Start Planning",
@@ -676,6 +714,8 @@ const initialContent = {
     },
 
     journals: {
+        seoTitle: "Journal | Parinay Weddings",
+        metaDescription: "Real weddings, planning guides and stories from Parinay Weddings, destination wedding planners in Kerala.",
         pageBannerTitle: "Journal",
         sectionLabel: "Curated Pieces",
         sectionTitle: "Latest Writing",
@@ -817,60 +857,13 @@ export const ContentProvider = ({ children }) => {
                     return acc;
                 }, {});
 
-                // Couple gallery/journal photos live in site-content.json so local
-                // folder updates show even when the database still has placeholders.
-                if (fallbackData.home?.portfolioItems) {
-                    merged.home = { ...merged.home, portfolioItems: fallbackData.home.portfolioItems };
-                }
-                if (fallbackData.home?.youtubeVideos) {
-                    merged.home = { 
-                        ...merged.home, 
-                        youtubeVideos: fallbackData.home.youtubeVideos,
-                        youtubeEmbedUrl: fallbackData.home.youtubeEmbedUrl
-                    };
-                }
-                if (fallbackData.weddingStories?.storiesList) {
-                    merged.weddingStories = { 
-                        ...merged.weddingStories, 
-                        storiesList: fallbackData.weddingStories.storiesList,
-                        ctaImage: fallbackData.weddingStories.ctaImage || merged.weddingStories.ctaImage
-                    };
-                }
-                if (fallbackData.storiesTraditional) {
-                    merged.storiesTraditional = { ...merged.storiesTraditional, ...fallbackData.storiesTraditional };
-                }
-                if (fallbackData.storiesThemed) {
-                    merged.storiesThemed = { ...merged.storiesThemed, ...fallbackData.storiesThemed };
-                }
-                if (fallbackData.storiesDestination) {
-                    merged.storiesDestination = { ...merged.storiesDestination, ...fallbackData.storiesDestination };
-                }
-                if (fallbackData.journals?.journalsList) {
-                    merged.journals = { ...merged.journals, journalsList: fallbackData.journals.journalsList };
-                }
-                if (fallbackData.home?.homeServices) {
-                    merged.home = { ...merged.home, homeServices: fallbackData.home.homeServices };
-                }
-                if (fallbackData.home?.destinationImage1) {
-                    merged.home.destinationImage1 = fallbackData.home.destinationImage1;
-                    merged.home.destinationImage2 = fallbackData.home.destinationImage2;
-                }
-                if (fallbackData.home?.heroImages) {
-                    merged.home.heroImages = fallbackData.home.heroImages;
-                }
-                if (fallbackData.about?.differentiatorImage) {
-                    merged.about = { ...merged.about, differentiatorImage: fallbackData.about.differentiatorImage };
-                }
-                if (fallbackData.services?.comprehensiveList) {
-                    merged.services = { 
-                        ...merged.services, 
-                        comprehensiveList: fallbackData.services.comprehensiveList,
-                        ctaImage: fallbackData.services.ctaImage || merged.services.ctaImage 
-                    };
-                }
-                if (fallbackData.header) {
-                    merged.header = { ...merged.header, ...fallbackData.header };
-                }
+                // site-content.json supplies defaults (and the starting lists / photos).
+                // Anything saved from the admin panel always wins, so edits, additions
+                // and deletions made there persist across reloads.
+                Object.keys(fallbackData || {}).forEach((section) => {
+                    if (!merged[section]) return;
+                    merged[section] = { ...merged[section], ...fallbackData[section], ...(saved[section] || {}) };
+                });
 
                 setContent(merged);
                 setIsLoaded(true);

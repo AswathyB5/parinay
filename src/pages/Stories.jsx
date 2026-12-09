@@ -4,6 +4,47 @@ import { ContentContext, isVideoUrl, resolveMediaURL, renderText } from '../cont
 import OptimizedImage from '../components/OptimizedImage';
 import './Gallery.css';
 
+// Shows the story's main image first, then fades the video in after a moment and starts it.
+const IMAGE_FIRST_MS = 1800;
+const StoryMedia = ({ title, image, video }) => {
+    const videoRef = React.useRef(null);
+    const [videoOn, setVideoOn] = useState(false);
+
+    useEffect(() => {
+        if (!video) return undefined;
+        const t = setTimeout(() => {
+            setVideoOn(true);
+            videoRef.current?.play?.().catch(() => {});
+        }, IMAGE_FIRST_MS);
+        return () => clearTimeout(t);
+    }, [video]);
+
+    if (video && !image) {
+        return <video className="wsl-item__thumb" src={resolveMediaURL(video)} autoPlay muted loop playsInline />;
+    }
+    if (!video && isVideoUrl(image)) {
+        return <video className="wsl-item__thumb" src={resolveMediaURL(image)} autoPlay muted loop playsInline />;
+    }
+    return (
+        <>
+            <OptimizedImage src={image} alt={title} variant="card" className="wsl-item__thumb" />
+            {video && (
+                <video
+                    ref={videoRef}
+                    key={resolveMediaURL(video)}
+                    className="wsl-item__thumb"
+                    src={resolveMediaURL(video)}
+                    muted
+                    loop
+                    playsInline
+                    preload="auto"
+                    style={{ position: 'absolute', inset: 0, opacity: videoOn ? 1 : 0, transition: 'opacity 0.9s ease' }}
+                />
+            )}
+        </>
+    );
+};
+
 const Stories = ({ sectionKey = "storiesDestination" }) => {
     const { content } = useContext(ContentContext);
     const [activeFaq, setActiveFaq] = useState(null);
@@ -150,35 +191,7 @@ const Stories = ({ sectionKey = "storiesDestination" }) => {
                         >
                             {/* Media — video autoplays muted, or fallback image */}
                             <div className="wsl-item__media">
-                                {item.video ? (
-                                    <video
-                                        key={resolveMediaURL(item.video)}
-                                        className="wsl-item__thumb"
-                                        src={resolveMediaURL(item.video)}
-                                        autoPlay
-                                        muted
-                                        loop
-                                        playsInline
-                                        poster={resolveMediaURL(displayImage)}
-                                    />
-                                ) : isVideoUrl(displayImage) ? (
-                                    <video
-                                        key={resolveMediaURL(displayImage)}
-                                        className="wsl-item__thumb"
-                                        src={resolveMediaURL(displayImage)}
-                                        autoPlay
-                                        muted
-                                        loop
-                                        playsInline
-                                    />
-                                ) : (
-                                    <OptimizedImage
-                                        src={displayImage}
-                                        alt={item.title}
-                                        variant="card"
-                                        className="wsl-item__thumb"
-                                    />
-                                )}
+                                <StoryMedia key={`${item.id}-${item.video}`} title={item.title} image={displayImage} video={item.video} />
                             </div>
 
                             {/* Info overlay box */}

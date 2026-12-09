@@ -1,3 +1,5 @@
+import { sendWeb3Form, inquiryFields } from '../utils/web3forms';
+import useSeo from '../hooks/useSeo';
 import React, { useState, useEffect, useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { ContentContext, isVideoUrl, renderText, resolveMediaURL, API } from '../context/ContentContext';
@@ -6,6 +8,7 @@ const Services = () => {
     const { content } = useContext(ContentContext);
     const home = content.home;
     const services = content.services;
+    useSeo(services.seoTitle, services.metaDescription);
     const testimonials = home.testimonials || [];
     const [popup, setPopup] = useState({ open: false, title: '', message: '' });
     const todayStr = new Date().toISOString().split('T')[0];
@@ -92,13 +95,15 @@ const Services = () => {
         submitBtn.disabled = true;
 
         try {
+            const mailPromise = sendWeb3Form(`New ${payload.type || 'website'} inquiry — ${payload.name || 'Website Visitor'}`, inquiryFields(payload), payload.email);
             const res = await fetch(`${API}/api/inquiries`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload),
             });
             const data = await res.json();
-            if (data.success) {
+            const mailSent = await mailPromise;
+            if (data.success || mailSent) {
                 setPopup({
                     open: true,
                     title: 'Thank You!',
@@ -354,7 +359,7 @@ const Services = () => {
                         pointerEvents: 'none'
                     }}>
                         {isVideoUrl(services.ctaImage) ? (
-                            <video src={resolveMediaURL('/uploads/upload_1776055715543_5501.mp4')} autoPlay muted loop playsInline style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                            <video src={resolveMediaURL(services.ctaImage)} autoPlay muted loop playsInline style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                         ) : (
                             <div style={{ 
                                 width: '100%', 
@@ -434,7 +439,7 @@ const Services = () => {
                 <div className="pw-container">
                     <div className="pw-form-wrap reveal">
                         <div className="pw-form-wrap__left">
-                            <img src={resolveMediaURL('uploads/upload_1777017695831_3523.png')} alt="Logo" style={{ width: '120px', marginBottom: '20px' }} />
+                            <img src={resolveMediaURL(content.header?.logoImage || 'uploads/upload_1777017695831_3523.png')} alt="Logo" style={{ width: '120px', marginBottom: '20px' }} />
                             <span className="pw-label">{home.formLabel}</span>
                             <h2 className="pw-form-wrap__title">
                                 {renderText(home.formHeading)}

@@ -31,11 +31,6 @@ React (Vite) frontend with serverless API routes for Vercel. Local development c
 | `ADMIN_PASSWORD` | **Yes** | Password for `/admin` login. |
 | `ADMIN_SESSION_SECRET` | **Yes** | Secret used to sign the admin session cookie. |
 | `ADMIN_SESSION_TTL_SECONDS` | No | Session lifetime (default: `7200` seconds / 2 hours). |
-| `SMTP_HOST` | Optional (required for inquiry emails) | SMTP server host (e.g. smtp.gmail.com). |
-| `SMTP_PORT` | Optional (required for inquiry emails) | SMTP port (587 for TLS, 465 for SSL). |
-| `SMTP_USER` | Optional (required for inquiry emails) | SMTP username/login. |
-| `SMTP_PASS` | Optional (required for inquiry emails) | SMTP password/app password. |
-| `SMTP_FROM` | Optional | Sender address shown in inquiry emails (falls back to `SMTP_USER`). |
 | `INQUIRY_NOTIFICATION_EMAIL` | Optional | Inbox for inquiry alerts (defaults to `info.parinayweddings@gmail.com`). |
 
 Set these in the Vercel project: **Settings → Environment Variables**.
@@ -55,7 +50,7 @@ Set these in the Vercel project: **Settings → Environment Variables**.
 | `PUT`  | `/api/inquiries/:id` | Update inquiry status |
 | `DELETE` | `/api/inquiries/:id` | Delete inquiry |
 
-`POST /api/inquiries` also sends an email notification when SMTP variables are configured.
+Enquiry emails are sent from the browser through Web3Forms (`VITE_WEB3FORMS_ACCESS_KEY`).
 
 ### Media uploads (Vercel Blob)
 

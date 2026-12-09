@@ -56,7 +56,7 @@ const Footer = () => {
                         <Link to="/" className="footer-logo" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '15px' }}>
                             {logoImage && (
                                 <img
-                                    src={resolveMediaURL('uploads/upload_1777017695831_3523.png')}
+                                    src={resolveMediaURL(logoImage)}
                                     alt={logoText}
                                     style={{
                                         width: logoWidth,
@@ -80,7 +80,7 @@ const Footer = () => {
 
                     </div>
                     <div className="footer-links">
-                        <h4>Quick Links</h4>
+                        <h4>{f.quickLinksTitle || 'Quick Links'}</h4>
                         <ul>
                             <li><Link to={nav1Url}>{nav1Label}</Link></li>
                             <li><Link to={nav2Url}>{nav2Label}</Link></li>
@@ -92,7 +92,7 @@ const Footer = () => {
                         </ul>
                     </div>
                     <div className="footer-contact">
-                        <h4>Connect With Us</h4>
+                        <h4>{f.connectTitle || 'Connect With Us'}</h4>
                         <p><i className="fas fa-envelope"></i> {email}</p>
                         <p><i className="fas fa-phone-alt"></i> {phone}</p>
                         <p><i className="fab fa-whatsapp"></i> {whatsappNumber} (WhatsApp)</p>
@@ -113,7 +113,7 @@ const Footer = () => {
             <a href={whatsappHref} className="whatsapp-btn"
                 target="_blank" rel="noreferrer" onClick={trackWhatsAppClick}>
                 <i className="fab fa-whatsapp"></i>
-                <span>Chat with us</span>
+                <span>{content?.contact?.whatsappText || 'Chat with us'}</span>
             </a>
         </>
     );

@@ -1,6 +1,7 @@
 import React, { useContext, useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ContentContext, API } from '../context/ContentContext';
+import RichTextEditor from '../components/RichTextEditor';
+import { ContentContext, API, resolveMediaURL } from '../context/ContentContext';
 import {
     Save, Plus, Eye, LogOut, Image, Film, Type,
     Home, Info, Briefcase, BookOpen, Newspaper, Mail,
@@ -136,6 +137,19 @@ const SIDEBAR_GROUPS = [
 ══════════════════════════════════════════════════ */
 const LINKED_SECTIONS = {};
 
+/* Fields that exist in the data but are not used by the live site.
+   They are hidden from the admin so every visible control has an effect. */
+const UNUSED_FIELDS = {
+    home: ['heroVideo1', 'heroVideo2', 'heroBtnUrl', 'journalNote'],
+    about: ['specialitiesHeading', 'heroImage', 'heroQuote', 'teamLabel', 'teamHeading', 'teamSubtext', 'teamMembers'],
+    contact: ['heroImage', 'heroTitle', 'heroTitleEm', 'heroSubtitle', 'footerImage'],
+    storiesDestination: ['heroImage', 'testimonialQuote', 'testimonialAuthor', 'testimonialLocation', 'testimonialImage'],
+    storiesThemed: ['heroImage', 'heroTitle', 'heroSubtitle', 'testimonialQuote', 'testimonialAuthor', 'testimonialLocation', 'testimonialImage'],
+    storiesTraditional: ['heroImage', 'heroTitle', 'heroSubtitle', 'testimonialQuote', 'testimonialAuthor', 'testimonialLocation', 'testimonialImage'],
+    weddingStories: ['instagramBtnIcon'],
+    journals: ['guideChecklist1', 'guideChecklist2', 'guideChecklist3'],
+};
+
 /* ══════════════════════════════════════════════════
    FIELD GROUPS — Maps the first field key to its group header.
    Every subsequent key goes into the same group until the next
@@ -145,6 +159,8 @@ const LINKED_SECTIONS = {};
 const FIELD_GROUPS = {
     /* ── HOME PAGE ─────────────────────────────────── */
     home: {
+        seoTitle: 'SEO Settings',
+        metaDescription: 'SEO Settings',
         heroTagline: 'Hero Section',
         heroVideos: 'Hero Background Videos',
         heroImages: 'Hero Floating Images',
@@ -162,13 +178,19 @@ const FIELD_GROUPS = {
         journalNote: 'Journal Preview Note',
         testimonialHeading: 'Client Testimonials',
         youtubeEmbedUrl: 'Featured YouTube Video',
-        achievements: 'Achievements Bar'
+        achievements: 'Achievements Bar',
+        portfolioViewAllText: 'Portfolio Glimpse',
+        portfolioViewAllUrl: 'Portfolio Glimpse',
+        youtubeBtnText: 'YouTube / Video Section',
+        youtubeBtnUrl: 'YouTube / Video Section',
+        journalViewAllText: 'Journal Preview Note'
     },
     /* ── ABOUT PAGE ────────────────────────────────── */
     /* Keys MUST follow the JSON key order in site-content.json so that
        un-mapped keys fall into the correct preceding group.            */
     about: {
         seoTitle: 'SEO Settings',
+        metaDescription: 'SEO Settings',
         pageBannerTitle: 'Page Header',
         introLabel: 'Split Intro Section',
         differentiatorLabel: 'The Parinay Difference',
@@ -185,6 +207,8 @@ const FIELD_GROUPS = {
     },
     /* ── SERVICES PAGE ─────────────────────────────── */
     services: {
+        seoTitle: 'SEO Settings',
+        metaDescription: 'SEO Settings',
         pageBannerTitle: 'Page Header',
         comprehensiveHeading: 'Comprehensive Services',
         comprehensiveList: 'Detailed Services Grid',
@@ -194,11 +218,18 @@ const FIELD_GROUPS = {
     },
     /* ── CONTACT PAGE ──────────────────────────────── */
     contact: {
+        seoTitle: 'SEO Settings',
+        metaDescription: 'SEO Settings',
         pageBannerTitle: 'Page Header',
         emailLabel: 'Email Inquiry',
         phoneLabel: 'Phone Inquiry',
         addressLabel: 'Office Address',
         whatsappNumber: 'WhatsApp & Social',
+        whatsappLabel: 'Contact Page Labels',
+        messageUsHeading: 'Contact Page Labels',
+        socialLabel: 'Contact Page Labels',
+        socialHeading: 'Contact Page Labels',
+        popupSignature: 'Contact Page Labels',
         formBtnText: 'Inquiry Form Settings',
         youtubeUrl: 'WhatsApp & Social',
     },
@@ -216,6 +247,15 @@ const FIELD_GROUPS = {
         ctaImage: 'Bottom CTA Section',
         ctaBtnText: 'Bottom CTA Section',
         ctaBtnUrl: 'Bottom CTA Section',
+        projectLabel: 'Project Detail Page',
+        projectTitle: 'Project Detail Page',
+        projectOverviewHeading: 'Project Detail Page',
+        projectResultHeading: 'Project Detail Page',
+        projectCtaLabel: 'Project Detail Page',
+        projectCtaHeading: 'Project Detail Page',
+        projectCtaHeadingAccent: 'Project Detail Page',
+        projectCtaText: 'Project Detail Page',
+        projectCtaBtnText: 'Project Detail Page',
     },
     /* ── DESTINATION WEDDINGS ──────────────────────── */
     storiesDestination: {
@@ -235,6 +275,12 @@ const FIELD_GROUPS = {
         processItems: 'Destination Process Steps',
         faqsList: 'Frequently Asked Questions',
         ctaHeading: 'Final CTA Section',
+        ctaBody: 'Final CTA Section',
+        ctaBgImage: 'Final CTA Section',
+        ctaBtn1Text: 'Final CTA Section',
+        ctaBtn1Url: 'Final CTA Section',
+        ctaBtn2Text: 'Final CTA Section',
+        ctaBtn2Url: 'Final CTA Section',
         heroImage: 'Cinematic CTA Banner',
         testimonialQuote: 'Featured Testimonial'
     },
@@ -265,16 +311,36 @@ const FIELD_GROUPS = {
     },
     /* ── THEMED WEDDINGS ────────────────────────── */
     storiesThemed: {
+        seoTitle: 'SEO Settings',
+        metaDescription: 'SEO Settings',
         pageBannerTitle: 'Page Header',
+        pageBannerSubtitle: 'Page Header',
         storiesList: 'Themed Stories List',
+        ctaHeading: 'Bottom CTA Section',
+        ctaBody: 'Bottom CTA Section',
+        ctaBgImage: 'Bottom CTA Section',
+        ctaBtn1Text: 'Bottom CTA Section',
+        ctaBtn1Url: 'Bottom CTA Section',
+        ctaBtn2Text: 'Bottom CTA Section',
+        ctaBtn2Url: 'Bottom CTA Section',
         heroImage: 'Hero Section',
         heroTitle: 'Hero Section',
         testimonialQuote: 'Client Testimonial'
     },
     /* ── TRADITIONAL WEDDINGS ────────────────────── */
     storiesTraditional: {
+        seoTitle: 'SEO Settings',
+        metaDescription: 'SEO Settings',
         pageBannerTitle: 'Page Header',
+        pageBannerSubtitle: 'Page Header',
         storiesList: 'Traditional Stories List',
+        ctaHeading: 'Bottom CTA Section',
+        ctaBody: 'Bottom CTA Section',
+        ctaBgImage: 'Bottom CTA Section',
+        ctaBtn1Text: 'Bottom CTA Section',
+        ctaBtn1Url: 'Bottom CTA Section',
+        ctaBtn2Text: 'Bottom CTA Section',
+        ctaBtn2Url: 'Bottom CTA Section',
         heroImage: 'Hero Section',
         heroTitle: 'Hero Section',
         testimonialQuote: 'Client Testimonial'
@@ -291,7 +357,9 @@ const FIELD_GROUPS = {
         instagramUrl: 'Social Media Links',
         email: 'Contact Details',
         ctaTagline: 'Footer CTA',
-        copyrightName: 'Copyright'
+        copyrightName: 'Copyright',
+        quickLinksTitle: 'Footer Labels',
+        connectTitle: 'Footer Labels'
     }
 };
 
@@ -539,7 +607,7 @@ const FIELD_HINTS = {
     /* ── Journals Fields ────────────────────── */
     sectionLabel: 'Small label above the journal section heading.',
     sectionTitle: 'Main heading (last word renders in accent color).',
-    journalsList: 'Journal posts — title, date, excerpt, image and content.',
+    journalsList: 'Journal posts — each blog is one card. Write or paste the whole article in the Content editor and format it with the toolbar (bold, colour, links, headings, lists).',
     excerpt: 'Single sentence summary shown on each listing card.',
     content: 'Full article content (supports ###text### for bold and _text_ for italics).',
     guideLabel: 'Small label for the downloadable guide section.',
@@ -650,6 +718,7 @@ const AdminDashboard = () => {
     const [toast, setToast] = useState(null);
     const [isSaving, setIsSaving] = useState(false);
     const [expandedSections, setExpandedSections] = useState({});
+    const [openBlogs, setOpenBlogs] = useState({});
 
     /* Inquiry state */
     const [inquiries, setInquiries] = useState([]);
@@ -861,7 +930,9 @@ const AdminDashboard = () => {
             // 3. Last fallback
             if (!blank) blank = {};
 
-            return { ...prev, [arrayName]: [...existing, { ...blank, id: Date.now() }] };
+            const newId = Date.now();
+            if (arrayName === 'journalsList') setOpenBlogs(o => ({ ...o, [newId]: true }));
+            return { ...prev, [arrayName]: [...existing, { ...blank, id: newId }] };
         });
     };
 
@@ -1086,7 +1157,20 @@ const AdminDashboard = () => {
 
         // --- MULTI-PARAGRAPH FIELDS (Split into chunks for easier editing) ---
         const isMultiPara = ['overview', 'result', 'content', 'desc', 'differentiatorText', 'introSubText', 'teamSubtext', 'philosophyQuote'].includes(key);
-        if (isMultiPara && typeof value === 'string') {
+        const isBlogContent = parentKey === 'journalsList' && key === 'content';
+        if (isBlogContent) {
+            return (
+                <div key={key} className="admin-form-group" style={{ gridColumn: '1 / -1' }}>
+                    <label className="admin-label">{label}</label>
+                    <RichTextEditor value={value || ''} onChange={onChange} />
+                    <p className="admin-field-hint">
+                        <AlertCircle size={10} style={{ marginRight: '4px' }} />
+                        Type or paste your article. Select text and use the toolbar for bold, colour, links, headings and lists.
+                    </p>
+                </div>
+            );
+        }
+        if (isMultiPara && !isBlogContent && typeof value === 'string') {
             const paragraphs = (value || '').split(/\n\n|\\n\\n/);
 
             return (
@@ -1305,12 +1389,33 @@ const AdminDashboard = () => {
                             >
                                 <strong>Bold</strong>
                             </button>
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    const inputId = `field-${parentKey || 'top'}-${key}-${itemContext?.id || 'single'}`;
+                                    const input = document.getElementById(inputId);
+                                    const start = input.selectionStart;
+                                    const end = input.selectionEnd;
+                                    const text = input.value;
+                                    const url = window.prompt('Paste the link (https://...)');
+                                    if (!url) return;
+                                    const selected = text.substring(start, end) || 'click here';
+                                    onChange(text.substring(0, start) + `[${selected}](${url.trim()})` + text.substring(end));
+                                }}
+                                className="admin-btn admin-btn--sm"
+                                style={{ padding: '4px 8px', fontSize: '0.65rem', border: '1px solid #444', background: 'none' }}
+                                title="Turn the selected text into a link"
+                            >
+                                Link
+                            </button>
                         </div>
                         <textarea
                             id={`field-${parentKey || 'top'}-${key}-${itemContext?.id || 'single'}`}
                             value={value || ''}
                             onChange={(e) => onChange(e.target.value)}
                             className="admin-input textarea"
+                            rows={parentKey === 'journalsList' && key === 'content' ? 16 : undefined}
+                            style={parentKey === 'journalsList' && key === 'content' ? { minHeight: '320px' } : undefined}
                         />
                     </div>
                 ) : (typeof value === 'string' && (value.includes('youtube.com') || value.includes('youtu.be'))) ? (
@@ -1389,6 +1494,25 @@ const AdminDashboard = () => {
                             >
                                 <strong>Bold</strong>
                             </button>
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    const inputId = `field-${parentKey || 'top'}-${key}-${itemContext?.id || 'single'}`;
+                                    const input = document.getElementById(inputId);
+                                    const start = input.selectionStart;
+                                    const end = input.selectionEnd;
+                                    const text = input.value;
+                                    const url = window.prompt('Paste the link (https://...)');
+                                    if (!url) return;
+                                    const selected = text.substring(start, end) || 'click here';
+                                    onChange(text.substring(0, start) + `[${selected}](${url.trim()})` + text.substring(end));
+                                }}
+                                className="admin-btn admin-btn--sm"
+                                style={{ padding: '4px 8px', fontSize: '0.65rem', border: '1px solid #444', background: 'none' }}
+                                title="Turn the selected text into a link"
+                            >
+                                Link
+                            </button>
                         </div>
                         <input
                             id={`field-${parentKey || 'top'}-${key}-${itemContext?.id || 'single'}`}
@@ -1435,6 +1559,7 @@ const AdminDashboard = () => {
         // Build grouped sections from formData keys
         Object.keys(formData).forEach((key) => {
             if (key === '_id' || key === '__v' || key === 'createdAt' || key === 'updatedAt') return;
+            if (key.startsWith('_hidden') || (UNUSED_FIELDS[activeTab] || []).includes(key)) return;
 
             const header = groupHeaders[key];
 
@@ -1535,7 +1660,27 @@ const AdminDashboard = () => {
                                                             {val.map((item, index) => (
                                                                 <div key={item.id || index} className="admin-array-item">
                                                                     <div className="admin-array-item__header">
-                                                                        <span className="admin-array-item__index">Item #{index + 1}</span>
+                                                                        {fieldKey === 'journalsList' ? (
+                                                                            <div
+                                                                                style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1, minWidth: 0, cursor: 'pointer' }}
+                                                                                onClick={() => setOpenBlogs(prev => ({ ...prev, [item.id ?? index]: !prev[item.id ?? index] }))}
+                                                                            >
+                                                                                {item.image ? (
+                                                                                    <img src={resolveMediaURL(item.image)} alt="" style={{ width: 56, height: 56, objectFit: 'cover', borderRadius: 6, flexShrink: 0 }} />
+                                                                                ) : (
+                                                                                    <div style={{ width: 56, height: 56, borderRadius: 6, background: '#eee', flexShrink: 0 }} />
+                                                                                )}
+                                                                                <div style={{ minWidth: 0 }}>
+                                                                                    <div style={{ fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.title || 'Untitled blog'}</div>
+                                                                                    <div style={{ fontSize: '0.75rem', color: '#888' }}>{[item.date, item.author].filter(Boolean).join(' · ') || `Blog #${index + 1}`}</div>
+                                                                                </div>
+                                                                                <span style={{ marginLeft: 'auto', fontSize: '0.75rem', color: '#C5A059', whiteSpace: 'nowrap' }}>
+                                                                                    {openBlogs[item.id ?? index] ? 'Close ▲' : 'Edit ▼'}
+                                                                                </span>
+                                                                            </div>
+                                                                        ) : (
+                                                                            <span className="admin-array-item__index">{`Item #${index + 1}`}</span>
+                                                                        )}
                                                                         <button
                                                                             type="button"
                                                                             className="admin-array-item__remove"
@@ -1551,7 +1696,8 @@ const AdminDashboard = () => {
                                                                         </button>
                                                                     </div>
 
-                                                                    <div className="admin-array-item__fields">
+                                                                    {(fieldKey !== 'journalsList' || openBlogs[item.id ?? index]) && (
+                                                                    <div className="admin-array-item__fields" style={fieldKey === 'journalsList' ? { gridTemplateColumns: '1fr' } : undefined}>
                                                                         {Object.keys(item)
                                                                             .filter(k => {
                                                                                 if (fieldKey === 'portfolioItems') return ['title', 'location', 'image'].includes(k);
@@ -1574,6 +1720,7 @@ const AdminDashboard = () => {
                                                                             )
                                                                         }
                                                                     </div>
+                                                                    )}
                                                                 </div>
                                                             ))}
                                                         </div>

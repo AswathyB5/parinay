@@ -1,3 +1,5 @@
+import useSeo from '../hooks/useSeo';
+import { sendWeb3Form } from '../utils/web3forms';
 import React, { useEffect, useContext, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ContentContext, renderText, resolveMediaURL, API } from '../context/ContentContext';
@@ -5,6 +7,7 @@ import { ContentContext, renderText, resolveMediaURL, API } from '../context/Con
 const Contact = () => {
     const { content } = useContext(ContentContext);
     const contact = content.contact;
+    useSeo(contact.seoTitle, contact.metaDescription);
     const [activeFaq, setActiveFaq] = useState(null);
     const [popup, setPopup] = useState({ open: false, title: '', message: '', type: '' });
     const todayStr = new Date().toISOString().split('T')[0];
@@ -92,57 +95,20 @@ const Contact = () => {
                 hour12: true,
             });
 
-            // Primary: Call backend /api/send-email (Nodemailer Gmail SMTP)
-            let success = false;
-            try {
-                const res = await fetch('/api/send-email', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        formType: 'contact',
-                        submittedAt: istTime,
-                        contactName: payload.name,
-                        whatsappNumber: payload.phone,
-                        city: payload.weddingLocation || payload.address || '—',
-                        eventsText: `Wedding Date: ${payload.weddingDate || '—'}\nGuests: ${payload.guestCount || '—'}`,
-                        servicesRequired: payload.serviceRequired || '—',
-                        estimatedBudget: '—',
-                        additionalNotes: payload.message || '—',
-                    }),
-                });
-                const data = await res.json().catch(() => ({}));
-                if (data.success) success = true;
-            } catch (err) {
-                console.error('[Nodemailer Send API Error]:', err);
-            }
-
-            // Fallback: Web3Forms
-            if (!success) {
-                try {
-                    const w3fRes = await fetch('https://api.web3forms.com/submit', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                        body: JSON.stringify({
-                            access_key: 'e6f81456-0654-4f4f-b082-db86d2e378a5',
-                            subject: `💌 NEW WEDDING INQUIRY — ${payload.name || 'Website Visitor'}`,
-                            from_name: 'Parinay Weddings Website',
-                            template: 'table',
-                            '📅 Submitted At': istTime,
-                            '👤 Contact Name': payload.name || '—',
-                            '📱 WhatsApp / Phone': payload.phone || '—',
-                            '📍 Location': payload.weddingLocation || payload.address || '—',
-                            '🗓️ Wedding Date': payload.weddingDate || '—',
-                            '👥 Guest Count': payload.guestCount || '—',
-                            '✨ Service Required': payload.serviceRequired || '—',
-                            '📝 Message & Vision': payload.message || '—',
-                        }),
-                    });
-                    const w3fData = await w3fRes.json().catch(() => ({}));
-                    if (w3fData.success) success = true;
-                } catch (err) {
-                    console.error('[Web3Forms Direct Submit Error]:', err);
+            // Send the enquiry through Web3Forms
+            const success = await sendWeb3Form(
+                `💌 NEW WEDDING INQUIRY — ${payload.name || 'Website Visitor'}`,
+                {
+                    '📅 Submitted At': istTime,
+                    '👤 Contact Name': payload.name,
+                    '📱 WhatsApp / Phone': payload.phone,
+                    '📍 Location': payload.weddingLocation || payload.address,
+                    '🗓️ Wedding Date': payload.weddingDate,
+                    '👥 Guest Count': payload.guestCount,
+                    '✨ Service Required': payload.serviceRequired,
+                    '📝 Message & Vision': payload.message,
                 }
-            }
+            );
 
             if (success) {
                 setPopup({
@@ -279,7 +245,7 @@ const Contact = () => {
                                 color: '#c5a059', fontStyle: 'italic',
                                 marginBottom: '28px', marginTop: '-18px'
                             }}>
-                                — The Parinay Weddings Team
+                                {contact.popupSignature || '— The Parinay Weddings Team'}
                             </p>
                         )}
                         {/* Close button */}
@@ -341,8 +307,8 @@ const Contact = () => {
                                     <p><a href={`tel:+${contact.phone?.replace(/\D/g, '')}`}>{renderText(contact.phone)}</a></p>
                                 </div>
                                 <div className="pw-contact__block">
-                                    <span className="pw-label">WhatsApp</span>
-                                    <h3>Message Us</h3>
+                                    <span className="pw-label">{contact.whatsappLabel || "WhatsApp"}</span>
+                                    <h3>{contact.messageUsHeading || "Message Us"}</h3>
                                     <p><a href={whatsappHref} target="_blank" rel="noreferrer">{contact.whatsappNumber}</a></p>
                                 </div>
                                 <div className="pw-contact__block">
@@ -351,8 +317,8 @@ const Contact = () => {
                                     <p>{renderText(contact.address)}</p>
                                 </div>
                                 <div className="pw-contact__block">
-                                    <span className="pw-label">Stay Connected</span>
-                                    <h3>Follow Us</h3>
+                                    <span className="pw-label">{contact.socialLabel || "Stay Connected"}</span>
+                                    <h3>{contact.socialHeading || "Follow Us"}</h3>
                                     <div className="pw-contact__social">
                                         <a href={contact.instagramUrl} target="_blank" rel="noreferrer"><i className="fab fa-instagram"></i></a>
                                         <a href={contact.facebookUrl} target="_blank" rel="noreferrer"><i className="fab fa-facebook-f"></i></a>
@@ -374,7 +340,7 @@ const Contact = () => {
                             <div className="pw-contact__form">
                                 <div className="pw-form-container">
                                     <div style={{ textAlign: 'center', marginBottom: '30px' }}>
-                                        <img src={resolveMediaURL('uploads/upload_1777017695831_3523.png')} alt="Logo" style={{ width: '120px' }} />
+                                        <img src={resolveMediaURL(content.header?.logoImage || 'uploads/upload_1777017695831_3523.png')} alt="Logo" style={{ width: '120px' }} />
                                     </div>
                                     <form className="pw-form" onSubmit={handleFormSubmit}>
                                         <div className="pw-form__grid">

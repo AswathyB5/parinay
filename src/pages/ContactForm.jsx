@@ -1,3 +1,4 @@
+import { sendWeb3Form } from '../utils/web3forms';
 import React, { useState, useRef } from 'react';
 import { API } from '../context/ContentContext';
 
@@ -263,8 +264,9 @@ const ContactForm = () => {
         if (!validate()) return;
 
         setSubmitting(true);
+        let eventsText = '';
         try {
-            const eventsText = events.map((ev, i) => {
+            eventsText = events.map((ev, i) => {
                 const venueMap = { yes: 'Already selected a venue', no: 'Still looking for a venue', help: 'Need help finding a venue' };
                 return [
                     `— Event ${i + 1}: ${ev.type}`,
@@ -282,31 +284,22 @@ const ContactForm = () => {
                 hour12: true,
             });
 
-            // 1. Primary: Call backend /api/send-email (Nodemailer Gmail SMTP)
-            let success = false;
-            try {
-                const res = await fetch('/api/send-email', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        formType: 'enquiry',
-                        submittedAt: istTime,
-                        contactName: name.trim(),
-                        whatsappNumber: phone.trim(),
-                        brideName: brideName.trim() || '—',
-                        groomName: groomName.trim() || '—',
-                        city: city.trim() || '—',
-                        eventsText: eventsText || '—',
-                        servicesRequired: services.length ? services.join(', ') : '—',
-                        estimatedBudget: SHOW_BUDGET ? budgetLabel(budget) : '—',
-                        additionalNotes: notes.trim() || '—',
-                    }),
-                });
-                const data = await res.json().catch(() => ({}));
-                if (data.success) success = true;
-            } catch (err) {
-                console.error('[Nodemailer Send API Error]:', err);
-            }
+            // Send the enquiry through Web3Forms
+            const success = await sendWeb3Form(
+                `💌 NEW WEDDING ENQUIRY — ${name.trim() || 'Website Visitor'} (${city.trim() || 'Location not given'})`,
+                {
+                    '📅 Submitted At': istTime,
+                    '👤 Contact Name': name,
+                    '📱 WhatsApp / Phone': phone,
+                    '💍 Bride Name': brideName,
+                    '🤵 Groom Name': groomName,
+                    '📍 City / Location': city,
+                    '🗓️ Events & Dates': eventsText,
+                    '✨ Services Required': services,
+                    '💰 Estimated Budget': SHOW_BUDGET ? budgetLabel(budget) : '',
+                    '📝 Additional Notes': notes,
+                }
+            );
 
             if (success) {
                 resetForm();

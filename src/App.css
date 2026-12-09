@@ -136,3 +136,14 @@
         font-size: 2rem !important;
     }
 }
+
+/* ── Blog rich-text (admin editor + public article) ── */
+.pw-richtext p { margin: 0 0 1.4em; }
+.pw-richtext h2, .pw-richtext h3, .pw-richtext h4 { margin: 1.6em 0 0.6em; font-family: 'Playfair Display', serif; line-height: 1.35; }
+.pw-richtext h3 { font-size: 1.5rem; }
+.pw-richtext ul, .pw-richtext ol { margin: 0 0 1.4em 1.4em; padding: 0; }
+.pw-richtext li { margin-bottom: 0.4em; }
+.pw-richtext a { color: #C5A059; text-decoration: underline; word-break: break-word; }
+.pw-richtext blockquote { margin: 1.6em 0; padding: 0.4em 0 0.4em 1.2em; border-left: 3px solid #C5A059; font-style: italic; opacity: 0.9; }
+
+.pw-richtext img { max-width: 100%; height: auto; display: block; margin: 1.6em auto; border-radius: 4px; }

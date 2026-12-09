@@ -1,3 +1,4 @@
+import { sendWeb3Form, inquiryFields } from '../utils/web3forms';
 import React, { useState } from 'react';
 import { API } from '../context/ContentContext';
 import './FloatingQuote.css';
@@ -51,13 +52,15 @@ const FloatingQuote = () => {
         submitBtn.disabled = true;
 
         try {
+            const mailPromise = sendWeb3Form(`New ${payload.type || 'website'} inquiry — ${payload.name || 'Website Visitor'}`, inquiryFields(payload), payload.email);
             const res = await fetch(`${API}/api/inquiries`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload),
             });
             const data = await res.json();
-            if (data.success) {
+            const mailSent = await mailPromise;
+            if (data.success || mailSent) {
                 setPopup({
                     open: true,
                     title: 'Thank You!',

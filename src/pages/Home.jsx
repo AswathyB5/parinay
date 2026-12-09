@@ -1,3 +1,5 @@
+import { sendWeb3Form, inquiryFields } from '../utils/web3forms';
+import useSeo from '../hooks/useSeo';
 import React, { useState, useEffect, useContext, useRef, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ContentContext, isVideoUrl, resolveMediaURL, renderText, API } from '../context/ContentContext';
@@ -83,6 +85,7 @@ const Home = () => {
 
     const { content } = useContext(ContentContext);
     const home = content.home;
+    useSeo(home.seoTitle, home.metaDescription);
     const [popup, setPopup] = useState({ open: false, title: '', message: '' });
     const todayStr = new Date().toISOString().split('T')[0];
 
@@ -103,24 +106,19 @@ const Home = () => {
     // --- Hero Video Crossfade Logic ---
     const [currentVid, setCurrentVid] = useState(0);
     // --- Hero Video Hardcoded Logic ---
-    const heroVideos = useMemo(() => [
-        heroVideoSrc
-    ], []);
+    const heroVideos = useMemo(() => {
+        const list = (home.heroVideos || []).map(v => v && v.video).filter(Boolean).map(resolveMediaURL);
+        return list.length ? list : [heroVideoSrc];
+    }, [home.heroVideos]);
 
 
 
     // --- Hero Floating Image Slideshow Logic ---
     const [currentHeroImg, setCurrentHeroImg] = useState(0);
-    const heroImages = useMemo(() => [
-        { id: 101, image: "/uploads/couple/4.jpg", alt: "Wedding Celebration 1" },
-        { id: 102, image: "/uploads/couple/DSC00266.jpg", alt: "Wedding Celebration 2" },
-        { id: 104, image: "/uploads/couple/AMU09994.jpg", alt: "Wedding Celebration 4" },
-        { id: 105, image: "/uploads/couple/0218.jpg", alt: "Wedding Celebration 5" },
-        { id: 2, image: "/uploads/couple/VYBE3661.jpg", alt: "Wedding Celebration 6" },
-        { id: 3, image: "/uploads/couple/J_J00333 copy.jpg", alt: "Wedding Celebration 7" },
-        { id: 4, image: "/uploads/couple/0K6A1598.jpg", alt: "Wedding Celebration 8" },
-        { id: 1776150815650, image: "/uploads/couple/0224.jpg", alt: "Wedding Celebration 9" }
-    ], []);
+    const heroImages = useMemo(() => {
+        const list = (home.heroImages || []).filter(h => h && h.image);
+        return list.length ? list : [{ id: 101, image: "/uploads/couple/4.jpg", alt: "Wedding Celebration" }];
+    }, [home.heroImages]);
 
     useEffect(() => {
         const interval = setInterval(() => {
@@ -236,14 +234,16 @@ const Home = () => {
         submitBtn.disabled = true;
 
         try {
+            const mailPromise = sendWeb3Form(`New ${payload.type || 'website'} inquiry — ${payload.name || 'Website Visitor'}`, inquiryFields(payload), payload.email);
             const res = await fetch(`${API}/api/inquiries`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload),
             });
             const data = await res.json();
+            const mailSent = await mailPromise;
 
-            if (data.success) {
+            if (data.success || mailSent) {
                 setPopup({
                     open: true,
                     title: 'Thank You!',
@@ -672,7 +672,7 @@ const Home = () => {
 
                 <div className="pw-container">
                     <div className="pw-portfolio__footer reveal" style={{ marginTop: '60px', textAlign: 'center' }}>
-                        <Link to="/stories" className="pw-btn pw-btn--outline">Explore Our Wedding Portfolio →</Link>
+                        <Link to={home.portfolioViewAllUrl || "/stories"} className="pw-btn pw-btn--outline">{home.portfolioViewAllText || "Explore Our Wedding Portfolio →"}</Link>
                     </div>
                 </div>
             </section><br />
@@ -697,9 +697,9 @@ const Home = () => {
                             <p style={{ marginBottom: '25px' }}>{renderText(home.youtubeText1)}</p>
                             <p style={{ marginBottom: '35px' }}>{renderText(home.youtubeText2)}</p>
 
-                            <a href="https://youtube.com/@parinayweddingseventsiq5626?si=EsQeDR9NDMoSQKqD" target="_blank" rel="noopener noreferrer"
+                            <a href={home.youtubeBtnUrl || "https://youtube.com/@parinayweddingseventsiq5626?si=EsQeDR9NDMoSQKqD"} target="_blank" rel="noopener noreferrer"
                                 className="btn btn-outline youtube-cta-btn">
-                                <i className="fab fa-youtube" style={{ color: '#ff0000', marginRight: '10px', fontSize: '1.2rem' }}></i> Visit Our YouTube Channel
+                                <i className="fab fa-youtube" style={{ color: '#ff0000', marginRight: '10px', fontSize: '1.2rem' }}></i> {home.youtubeBtnText || "Visit Our YouTube Channel"}
                             </a>
                         </div>
 
@@ -905,13 +905,13 @@ const Home = () => {
                                     letterSpacing: '0.15em',
                                     fontWeight: '700',
                                     marginTop: '15px'
-                                }}>Read Entry —</span>
+                                }}>{content.journals?.readEntryText || "Read Entry —"}</span>
                             </Link>
                         ))}
                     </div>
 
                     <div style={{ textAlign: 'center', marginTop: '60px' }}>
-                        <Link to="/journals" className="pw-btn pw-btn--outline">View All Guides →</Link>
+                        <Link to="/journals" className="pw-btn pw-btn--outline">{home.journalViewAllText || "View All Guides →"}</Link>
                     </div>
                 </div>
             </section>
@@ -921,7 +921,7 @@ const Home = () => {
             <section className="pw-transition">
                 <div className="pw-transition__video">
                     <video
-                        src={resolveMediaURL('/uploads/weddings-videos/destination (2).mp4')}
+                        src={resolveMediaURL(home.transitionVideoUrl || '/uploads/weddings-videos/destination (2).mp4')}
                         autoPlay muted loop playsInline
                     />
                     <div className="pw-transition__overlay"></div>
@@ -949,7 +949,7 @@ const Home = () => {
                 <div className="pw-container">
                     <div className="pw-form-wrap reveal">
                         <div className="pw-form-wrap__left">
-                            <img src={resolveMediaURL('uploads/upload_1777017695831_3523.png')} alt="Logo" style={{ width: '120px', marginBottom: '20px' }} />
+                            <img src={resolveMediaURL(content.header?.logoImage || 'uploads/upload_1777017695831_3523.png')} alt="Logo" style={{ width: '120px', marginBottom: '20px' }} />
                             <span className="pw-label">{home.formLabel}</span>
                             <h2 className="pw-form-wrap__title">
                                 {renderText(home.formHeading)}
