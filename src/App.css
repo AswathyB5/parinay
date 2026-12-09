@@ -153,3 +153,20 @@
 .main-header .nav-links a.active:not(.cta-nav)::after { width: 100% !important; background: #C5A059 !important; }
 .main-header .nav-links a.cta-nav.active { background: #C5A059 !important; color: #fff !important; box-shadow: 0 0 0 2px rgba(197,160,89,.35); }
 .main-header .nav-dropdown-menu a.active { color: #C5A059 !important; font-weight: 600; }
+
+/* ── Mobile menu: Destination Weddings dropdown ── */
+.mobile-menu .mobile-dropdown__row { display: inline-flex; align-items: center; justify-content: center; gap: 10px; max-width: 100%; padding: 0 8px; box-sizing: border-box; }
+.mobile-menu .mobile-dropdown__row a { white-space: normal; flex: 0 1 auto; min-width: 0; text-align: center; line-height: 1.25; }
+.mobile-menu .mobile-dropdown__toggle { background: none; border: 0; color: #C5A059; cursor: pointer; padding: 8px; font-size: 1.25rem; line-height: 1; transition: transform .25s ease; }
+.mobile-menu .mobile-dropdown__toggle.open { transform: rotate(180deg); }
+.mobile-menu .mobile-sub-menu { list-style: none; margin: 12px 0 0 !important; padding: 0 !important; display: flex; flex-direction: column; gap: 12px; }
+.mobile-menu .mobile-sub-menu a { font-size: 1.15rem !important; opacity: .85; }
+
+/* ── Footer: Destination Weddings dropdown (all screen sizes) ── */
+.footer-links .footer-dropdown__row { display: flex; align-items: center; gap: 10px; }
+.footer-links .footer-dropdown__toggle { background: none; border: 0; color: #C5A059; opacity: 1; cursor: pointer; padding: 6px; font-size: .95rem; line-height: 1; transition: transform .25s ease, opacity .2s; }
+.footer-links .footer-dropdown__toggle:hover { opacity: 1; }
+.footer-links .footer-dropdown__toggle.open { transform: rotate(180deg); }
+.footer-links .footer-sub-menu { list-style: none; margin: 10px 0 0 14px; padding: 0 0 0 12px; border-left: 1px solid rgba(197, 160, 89, .5); }
+.footer-links .footer-sub-menu li { margin-bottom: 10px; }
+.footer-links .footer-sub-menu a { font-size: .85rem; }

@@ -5,6 +5,7 @@ import { ContentContext, resolveMediaURL } from '../context/ContentContext';
 const Header = () => {
     const [scrolled, setScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [destOpen, setDestOpen] = useState(false);
     const location = useLocation();
     const { content, API } = useContext(ContentContext);
 
@@ -21,7 +22,7 @@ const Header = () => {
     const nav3Label     = h.nav3Label     || 'Services';
     const nav3Url       = h.nav3Url       || '/services';
     const nav4Label     = h.nav4Label     || 'Our Portfolio';
-    const nav4Url       = h.nav4Url       || '/gallery';
+    const nav4Url       = h.nav4Url       || '/our-portfolio';
     const nav4Sub1Label = h.nav4Sub1Label || 'Destination Weddings';
     const nav4Sub1Url   = h.nav4Sub1Url   || '/destination-weddings';
     const nav4Sub2Label = h.nav4Sub2Label || 'Themed Weddings';
@@ -48,7 +49,7 @@ const Header = () => {
     const norm = (u) => (u || '/').replace(/\/+$/, '') || '/';
     const here = norm(location.pathname);
     const isActive = (url) => here === norm(url);
-    const portfolioActive = here.startsWith('/gallery') || here.startsWith('/projects') || here.startsWith('/stories');
+    const portfolioActive = here.startsWith('/our-portfolio') || here.startsWith('/projects') || here.startsWith('/stories');
     const destActive = isActive(nav4Sub1Url) || isActive(nav4Sub2Url) || isActive(nav4Sub3Url);
     const journalsActive = isActive(nav5Url) || here.startsWith('/journals');
     const cls = (on, extra = '') => `${extra}${on ? (extra ? ' ' : '') + 'active' : ''}`;
@@ -101,9 +102,26 @@ const Header = () => {
                     <li><Link to={nav2Url} className={cls(isActive(nav2Url))}>{nav2Label}</Link></li>
                     <li><Link to={nav3Url} className={cls(isActive(nav3Url))}>{nav3Label}</Link></li>
                     <li><Link to={nav4Url} className={cls(portfolioActive)}>{nav4Label}</Link></li>
-                    <li><Link to={nav4Sub1Url} className={cls(isActive(nav4Sub1Url))}>{nav4Sub1Label}</Link></li>
-                    <li><Link to={nav4Sub2Url} className={cls(isActive(nav4Sub2Url))}>{nav4Sub2Label}</Link></li>
-                    <li><Link to={nav4Sub3Url} className={cls(isActive(nav4Sub3Url))}>{nav4Sub3Label}</Link></li>
+                    <li className="mobile-dropdown">
+                        <div className="mobile-dropdown__row">
+                            <Link to={nav4Sub1Url} className={cls(destActive)}>{nav4Sub1Label}</Link>
+                            <button
+                                type="button"
+                                className={`mobile-dropdown__toggle ${destOpen ? 'open' : ''}`}
+                                aria-label="Show Themed and Traditional weddings"
+                                aria-expanded={destOpen}
+                                onClick={() => setDestOpen((o) => !o)}
+                            >
+                                <i className="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        {destOpen && (
+                            <ul className="mobile-sub-menu">
+                                <li><Link to={nav4Sub2Url} className={cls(isActive(nav4Sub2Url))}>{nav4Sub2Label}</Link></li>
+                                <li><Link to={nav4Sub3Url} className={cls(isActive(nav4Sub3Url))}>{nav4Sub3Label}</Link></li>
+                            </ul>
+                        )}
+                    </li>
                     <li><Link to={nav5Url} className={cls(journalsActive)}>{nav5Label}</Link></li>
                     <li><Link to={nav6Url} className={cls(isActive(nav6Url))}>{nav6Label}</Link></li>
                 </ul>

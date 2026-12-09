@@ -31,8 +31,9 @@ function App() {
           <Route path="/services" element={<Services />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/contact-form" element={<ContactForm />} />
-          <Route path="/gallery" element={<Weddingstories />} />
-          <Route path="/stories" element={<Navigate to="/gallery" replace />} />
+          <Route path="/our-portfolio" element={<Weddingstories />} />
+          <Route path="/gallery" element={<Navigate to="/our-portfolio" replace />} />
+          <Route path="/stories" element={<Navigate to="/our-portfolio" replace />} />
           <Route path="/destination-weddings" element={<Stories sectionKey="storiesDestination" />} />
           <Route path="/themed-weddings" element={<Stories sectionKey="storiesThemed" />} />
           <Route path="/traditional-weddings" element={<Stories sectionKey="storiesTraditional" />} />

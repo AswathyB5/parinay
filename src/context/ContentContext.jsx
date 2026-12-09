@@ -239,7 +239,7 @@ const initialContent = {
             { id: 6, title: "Floral Elegance", date: "February 2024", location: "Jaipur", overview: "Floral elegance in the Pink City. A whimsical garden oasis transformed into a royal celebration.", video: "", galleryImages: "", result: "The final outcome was a stunningly beautiful celebration of love and culture.", image: "/uploads/couple/J_J00333 copy.jpg" }
         ],
         portfolioViewAllText: "View All Wedding Stories →",
-        portfolioViewAllUrl: "/gallery",
+        portfolioViewAllUrl: "/our-portfolio",
         testimonialLabel: "Testimonials",
         testimonials: [
             { id: 1, text: "To make this unique vision a reality, we did extensive online research before meeting Ambadi from Parinay Weddings. From our very first interaction, we felt a deep sense of confidence and reassurance that we were in the right hands. Every detail was thoughtfully planned, keeping in mind the sentiments, traditions, and expectations of two new families coming together.", author: "Priya Anil", location: "Kerala", image: "/uploads/couple/DSC02859.jpg" },
@@ -571,7 +571,7 @@ const initialContent = {
         ctaBtn1Text: "Schedule a Free Consultation →",
         ctaBtn1Url: "/contact",
         ctaBtn2Text: "Browse Our Wedding Portfolio →",
-        ctaBtn2Url: "/gallery",
+        ctaBtn2Url: "/our-portfolio",
         faqsList: [
             {
                 id: "faq1",
@@ -659,7 +659,7 @@ const initialContent = {
         pageBannerTitle: "Traditional Weddings",
         storiesList: [
             {
-                id: 2,
+                id: 2001,
                 title: "Heritage Grandeur at Mysore",
                 date: "March 2025",
                 location: "Mysore, Karnataka",
@@ -672,7 +672,7 @@ const initialContent = {
                 desc: "A royal celebration at a heritage palace, honouring centuries-old traditions with opulent decor and meticulous planning."
             },
             {
-                id: 5,
+                id: 2002,
                 title: "Sacred Rituals in Madurai",
                 date: "September 2024",
                 location: "Madurai, Tamil Nadu",
@@ -752,7 +752,7 @@ const initialContent = {
         nav3Label: "Services",
         nav3Url: "/services",
         nav4Label: "Our Portfolio",
-        nav4Url: "/gallery",
+        nav4Url: "/our-portfolio",
         nav4Sub1Label: "Destination Weddings",
         nav4Sub1Url: "/destination-weddings",
         nav5Label: "Journals",

@@ -1,9 +1,10 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ContentContext, resolveMediaURL, renderText } from '../context/ContentContext';
 
 const Footer = () => {
     const { content, trackWhatsAppClick } = useContext(ContentContext);
+    const [destOpen, setDestOpen] = useState(false);
 
     // Provide robust fallbacks 
     const f = content?.footer || {};
@@ -48,7 +49,7 @@ const Footer = () => {
     const nav4Sub3Label = h.nav4Sub3Label || 'Traditional Weddings';
     const nav4Sub3Url = h.nav4Sub3Url || '/traditional-weddings';
     const nav4Label = h.nav4Label || 'Our Portfolio';
-    const nav4Url = h.nav4Url || '/gallery';
+    const nav4Url = h.nav4Url || '/our-portfolio';
     const nav6Label = h.nav6Label || 'Contact Us';
     const nav6Url = h.nav6Url || '/contact';
     const nav5Label = h.nav5Label || 'Journals';
@@ -92,9 +93,26 @@ const Footer = () => {
                             <li><Link to={nav2Url}>{nav2Label}</Link></li>
                             <li><Link to={nav3Url}>{nav3Label}</Link></li>
                             <li><Link to={nav4Url}>{nav4Label}</Link></li>
-                            <li><Link to={nav4Sub1Url}>{nav4Sub1Label}</Link></li>
-                            <li><Link to={nav4Sub2Url}>{nav4Sub2Label}</Link></li>
-                            <li><Link to={nav4Sub3Url}>{nav4Sub3Label}</Link></li>
+                            <li className="footer-dropdown">
+                                <div className="footer-dropdown__row">
+                                    <Link to={nav4Sub1Url}>{nav4Sub1Label}</Link>
+                                    <button
+                                        type="button"
+                                        className={`footer-dropdown__toggle ${destOpen ? 'open' : ''}`}
+                                        aria-label="Show Themed and Traditional weddings"
+                                        aria-expanded={destOpen}
+                                        onClick={() => setDestOpen((o) => !o)}
+                                    >
+                                        <i className="fas fa-chevron-down"></i>
+                                    </button>
+                                </div>
+                                {destOpen && (
+                                    <ul className="footer-sub-menu">
+                                        <li><Link to={nav4Sub2Url}>{nav4Sub2Label}</Link></li>
+                                        <li><Link to={nav4Sub3Url}>{nav4Sub3Label}</Link></li>
+                                    </ul>
+                                )}
+                            </li>
                             <li><Link to={nav5Url}>{nav5Label}</Link></li>
                             <li><Link to={nav6Url}>{nav6Label}</Link></li>
                         </ul>
@@ -103,7 +121,7 @@ const Footer = () => {
                         <h4>{f.connectTitle || 'Connect With Us'}</h4>
                         <p><i className="fas fa-envelope"></i> {email}</p>
                         {phones.map((n) => (
-                            <p key={n}><i className="fas fa-phone-alt"></i> <a href={`tel:${n.replace(/[^+\d]/g, '')}`} style={{ color: 'inherit' }}>{n}</a></p>
+                            <p key={n}><i className="fas fa-phone-alt"></i> <a href={`tel:${n.replace(/[^+\d]/g, '')}`} style={{ color: 'inherit', textDecoration: 'none' }}>{n}</a></p>
                         ))}
                         {!phones.some((n) => n.replace(/\D/g, '').endsWith(whatsappNumberClean.slice(-10))) && (
                             <p><i className="fab fa-whatsapp"></i> {whatsappNumber} (WhatsApp)</p>

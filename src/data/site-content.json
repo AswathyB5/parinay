@@ -213,7 +213,7 @@
       }
     ],
     "portfolioViewAllText": "Explore Our Wedding Portfolio →",
-    "portfolioViewAllUrl": "/gallery",
+    "portfolioViewAllUrl": "/our-portfolio",
     "testimonialLabel": "Testimonials",
     "testimonials": [
       {
@@ -652,7 +652,7 @@
     "ctaBtn1Text": "Schedule a Free Consultation →",
     "ctaBtn1Url": "/contact",
     "ctaBtn2Text": "Browse Our Wedding Portfolio →",
-    "ctaBtn2Url": "/gallery",
+    "ctaBtn2Url": "/our-portfolio",
     "faqsList": [
       {
         "id": "faq1",
@@ -752,13 +752,13 @@
     "ctaBtn1Text": "Schedule a Free Consultation →",
     "ctaBtn1Url": "/contact",
     "ctaBtn2Text": "Browse Our Wedding Portfolio →",
-    "ctaBtn2Url": "/gallery"
+    "ctaBtn2Url": "/our-portfolio"
   },
   "storiesTraditional": {
     "pageBannerTitle": "Traditional Weddings",
     "storiesList": [
       {
-        "id": 2,
+        "id": 2001,
         "title": "Heritage Grandeur at Mysore",
         "date": "March 2025",
         "location": "Mysore, Karnataka",
@@ -771,7 +771,7 @@
         "desc": "A royal celebration at a heritage palace, honouring centuries-old traditions with opulent decor and meticulous planning."
       },
       {
-        "id": 5,
+        "id": 2002,
         "title": "Sacred Rituals in Madurai",
         "date": "September 2024",
         "location": "Madurai, Tamil Nadu",
@@ -800,7 +800,7 @@
     "ctaBtn1Text": "Schedule a Free Consultation →",
     "ctaBtn1Url": "/contact",
     "ctaBtn2Text": "Browse Our Wedding Portfolio →",
-    "ctaBtn2Url": "/gallery"
+    "ctaBtn2Url": "/our-portfolio"
   },
   "weddingStories": {
     "seoTitle": "Wedding Stories | Parinay Weddings — Destination Wedding Portfolio Kerala & South India",
@@ -1013,7 +1013,7 @@
     "nav3Label": "Services",
     "nav3Url": "/services",
     "nav4Label": "Our Portfolio",
-    "nav4Url": "/gallery",
+    "nav4Url": "/our-portfolio",
     "nav4Sub1Label": "Destination Weddings",
     "nav4Sub1Url": "/destination-weddings",
     "nav5Label": "Journals",

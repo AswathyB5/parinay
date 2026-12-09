@@ -445,7 +445,7 @@ const Stories = ({ sectionKey = "storiesDestination" }) => {
                         <Link to={stories.ctaBtn1Url || "/contact"} className="pw-btn pw-btn--gold" style={{ padding: '18px 35px' }}>
                             {stories.ctaBtn1Text || "Schedule a Free Consultation →"}
                         </Link>
-                        <Link to={stories.ctaBtn2Url || "/gallery"} className="pw-btn" style={{ 
+                        <Link to={stories.ctaBtn2Url || "/our-portfolio"} className="pw-btn" style={{ 
                             padding: '18px 35px', 
                             border: '1px solid rgba(255,255,255,0.5)',
                             color: '#fff',

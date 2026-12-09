@@ -1343,7 +1343,7 @@ const AdminDashboard = () => {
                         <option value="/">Home</option>
                         <option value="/about">About Us</option>
                         <option value="/services">Services</option>
-                        <option value="/gallery">Gallery</option>
+                        <option value="/our-portfolio">Our Portfolio</option>
                         <option value="/destination-weddings">Destination Weddings</option>
                         <option value="/themed-weddings">Themed Weddings</option>
                         <option value="/traditional-weddings">Traditional Weddings</option>
