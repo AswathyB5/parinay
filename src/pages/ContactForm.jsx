@@ -30,6 +30,8 @@ const SERVICES = [
     'Choreography',
 ];
 
+// Set to true to show the "Estimated budget" slider and include it in enquiries.
+const SHOW_BUDGET = false;
 const budgetLabel = (v) => (v >= 100 ? '₹1Cr+' : `₹${v}L`);
 
 const emptyEvent = () => ({
@@ -296,7 +298,7 @@ const ContactForm = () => {
                         city: city.trim() || '—',
                         eventsText: eventsText || '—',
                         servicesRequired: services.length ? services.join(', ') : '—',
-                        estimatedBudget: budgetLabel(budget),
+                        estimatedBudget: SHOW_BUDGET ? budgetLabel(budget) : '—',
                         additionalNotes: notes.trim() || '—',
                     }),
                 });
@@ -326,7 +328,7 @@ const ContactForm = () => {
                     `City/Location: ${city.trim() || '—'}\n` +
                     `Events: ${eventsText || '—'}\n` +
                     `Services: ${services.length ? services.join(', ') : '—'}\n` +
-                    `Budget: ${budgetLabel(budget)}\n` +
+                    (SHOW_BUDGET ? `Budget: ${budgetLabel(budget)}\n` : '') +
                     `Notes: ${notes.trim() || '—'}`
                 );
                 window.location.href = `mailto:technologiesvoicene@gmail.com?subject=${mailSubject}&body=${mailBody}`;
@@ -349,7 +351,7 @@ const ContactForm = () => {
                 `City/Location: ${city.trim() || '—'}\n` +
                 `Events: ${eventsText || '—'}\n` +
                 `Services: ${services.length ? services.join(', ') : '—'}\n` +
-                `Budget: ${budgetLabel(budget)}\n` +
+                (SHOW_BUDGET ? `Budget: ${budgetLabel(budget)}\n` : '') +
                 `Notes: ${notes.trim() || '—'}`
             );
             window.location.href = `mailto:technologiesvoicene@gmail.com?subject=${mailSubject}&body=${mailBody}`;
@@ -495,6 +497,7 @@ const ContactForm = () => {
                             </div>
                         </div>
 
+                        {SHOW_BUDGET && (
                         <div className="ef-sec">
                             <div className="ef-sec__head"><span className="ef-sec__icon"><i className="fa-solid fa-wallet"></i></span><span>Estimated budget</span></div>
                             <div className="ef-sec__body">
@@ -515,6 +518,7 @@ const ContactForm = () => {
                                 <div className="ef-bmarks"><span>₹1L</span><span>₹25L</span><span>₹50L</span><span>₹75L</span><span>₹1Cr+</span></div>
                             </div>
                         </div>
+                        )}
 
                         <div className="ef-sec">
                             <div className="ef-sec__head"><span className="ef-sec__icon"><i className="fa-solid fa-note-sticky"></i></span><span>Additional notes</span></div>
