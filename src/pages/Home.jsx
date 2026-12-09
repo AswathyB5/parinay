@@ -357,6 +357,7 @@ const Home = () => {
                             id={`heroVid${index}`}
                             preload="auto"
                             src={src}
+                            onError={(e) => { if (e.currentTarget.src !== new URL(heroVideoSrc, window.location.href).href) e.currentTarget.src = heroVideoSrc; }}
                         />
                     ))}
                     <div className="pw-hero__overlay"></div>

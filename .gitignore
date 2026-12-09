@@ -35,3 +35,5 @@ src/assets/*.mp4
 !src/assets/t4.mp4
 public/uploads/*.mov
 public/uploads/*.mp4
+# Home hero video (30 MB) must be deployed
+!public/uploads/hero-t4.mp4
